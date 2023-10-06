@@ -8,6 +8,8 @@
 - [[Asset Structure|asset-structure]]
   - [[Overview of Game Files|overview-of-game-files]]
     - [[Template|template-files]]
+	- [[Textures|texture-files]]
+	- [[Prefabs|texture-files]]
     - [[Others|others-files]]
   - [[Asset Directories and Their Roles|asset-directories-and-their-roles]]
   - [[Packaging and Distributing Mods|packaging-and-distributing-mods]]
