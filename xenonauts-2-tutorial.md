@@ -1,6 +1,8 @@
 # Hello World Modding Tutorial for Xenonauts 2
 
-*Welcome, Commander! This tutorial will guide you through creating your first **template-based mod** for Xenonauts 2. We’ll start from scratch — no prior modding experience needed. By the end, you’ll have a working “Hello World” mod and a solid understanding of how to tweak game data.*
+*Welcome, Commander!*
+
+*This tutorial will guide you through creating your first **template-based mod** for Xenonauts 2. We’ll start from scratch — no prior modding experience needed. By the end, you’ll have a working “Hello World” mod and a solid understanding of how to tweak game data.*
 
 ## Introduction
 
@@ -48,7 +50,7 @@ The first step is to set up a dedicated folder for your mod, with a manifest fil
           "Description": "A simple mod that tweaks some game values for demonstration.",
           "Author": "YourName",
           "Website": "",
-          "Tags": ["Mod"],
+          "Tags": ["Balancing"],
           "Version": "1.0.0",
           "$type": "Common.Content.DataStructures.ContentPackManifest"
       },
