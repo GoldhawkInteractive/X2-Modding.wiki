@@ -1,56 +1,18 @@
 ## Table of Contents
 
-
-
-- [[Hello World - Modding Tutorial for Xenonauts 2|xenonauts-2-tutorial]
-
-- [[Getting Started with Modding|getting-started-with-modding]]
+- Hello World
   
-  - [[Required Tools and Software|required-tools-and-software]]
-  - [[Setting Up Your Modding Environment|setting-up-your-modding-environment]]
+  - [[Xenonauts 2 - Hello World - Data Mod Tutorial|xenonauts-2-tutorial-content]
+  
+  - [[Xenonauts 2 - Hello World - Code Mod Tutorial|xenonauts-2-tutorial-code]
+
+- [[High Level Lifecycle of Xenonauts 2|high-level-lifecycle]]
+  
+  - [[Asset Structure|asset-structure]]
+
+- [[Content Manager|contentmanager]]
+  
   - [[Mod definition|mod-definition]]
-
-- [[Asset Structure|asset-structure]]
-  
-  - [[Overview of Game Files|overview-of-game-files]]
-    - [[Template|template-files]]
-    - [[Textures|texture-files]]
-    - [[Prefabs|texture-files]]
-    - [[Others|others-files]]
-  - [[Asset Directories and Their Roles|asset-directories-and-their-roles]]
-  - [[Packaging and Distributing Mods|packaging-and-distributing-mods]]
-
-- [[Technical Design Xenonauts 2|technical-design]]
-  
-  - [[Overview|x2-technical-overview]]
-  - [[Content Manager|x2-content-manager]]
-
-- [[Terminology|terminology]]
-  
-  - [[Common Terms in Xenonauts 2 Modding|common-terms-in-xenonauts-2-modding]]
-  - [[Glossary|glossary]]
-
-- [[Modding Tutorials|modding-tutorials]]
-  
-  - [[Basic Mod Creation|basic-mod-creation]]
-  - [[Advanced Modding Techniques|advanced-modding-techniques]]
-  - [[Scripting and Logic Mods|scripting-and-logic-mods]]
-  - [[Creating New Assets|creating-new-assets]]
-
-- [[Example Mods|example-mods]]
-  
-  - [[Simple Template Changes|example-template-changes]]
-  - [[Simple Texture Replacements|example-simple-texture-replacements]]
-  - [[New Unit Additions|example-new-unit-additions]]
-  - [[Gameplay Overhauls|example-gameplay-overhauls]]
-    - [[Creating new mission|example-new-mission]]
-    - [[Creating new map|example-new-map]]
-    - [[Creating a new timeline|example-new-timeline]]
-  - [[Sound and Music Mods|example-sound-and-music-mods]]
-  - [[UI Modifications|example-ui-modifications]]
-  - [[AI Behavior and Modifications|ai-behavior-and-modifications]]
-
-
 
 ## TODO
 
