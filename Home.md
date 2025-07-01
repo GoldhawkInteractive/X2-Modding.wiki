@@ -1,16 +1,16 @@
 ## Table of Contents
 
-- Hello World
+- Quickstart
   
-  - [[Xenonauts 2 - Hello World - Data Mod Tutorial|xenonauts-2-tutorial-content]
+  - [[Data Mod Tutorial|xenonauts-2-tutorial-content]]
   
-  - [[Xenonauts 2 - Hello World - Code Mod Tutorial|xenonauts-2-tutorial-code]
+  - [[Code Mod Tutorial|xenonauts-2-tutorial-code]]
 
 - [[High Level Lifecycle of Xenonauts 2|high-level-lifecycle]]
   
   - [[Asset Structure|asset-structure]]
 
-- [[Content Manager|contentmanager]]
+- [[Content Manager|content-manager]]
   
   - [[Mod definition|mod-definition]]
 
