@@ -5,14 +5,15 @@
   - [[Data Mod Tutorial|xenonauts-2-tutorial-content]]
   
   - [[Code Mod Tutorial|xenonauts-2-tutorial-code]]
+  
+  - [[Mod definition|mod-definition]]
 
 - [[High Level Lifecycle of Xenonauts 2|high-level-lifecycle]]
   
   - [[Asset Structure|asset-structure]]
-
-- [[Content Manager|content-manager]]
-  
-  - [[Mod definition|mod-definition]]
+- Assets
+  - [[Content Manager & Asset Loading|content-manager-usage]]
+  - [[Extending the Content Manager\|content-manager-extending]]
 
 ## TODO
 
