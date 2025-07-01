@@ -129,7 +129,7 @@ With our mod lifecycle class in place, the game will automatically find it (the 
 
 ## Creating a System that Listens to Events
 
-**Systems** in Xenonauts 2 (using the [[Artitas ECS|Artitas/Home]] framework) are classes that contain game logic and respond to **events**. In fact, **“logic which operates on a Family, triggered by an Event”** is exactly how the World defines a System. The game continuously fires events (like lifecycle events, input events, etc.), and systems can subscribe to those events.
+**Systems** in Xenonauts 2 (using the [[Artitas ECS|Artitas/Artitas]] framework) are classes that contain game logic and respond to **events**. In fact, **“logic which operates on a Family, triggered by an Event”** is exactly how the World defines a System. The game continuously fires events (like lifecycle events, input events, etc.), and systems can subscribe to those events.
 
 We’ll create a simple System that listens for a “world initialized” event and prints a hello-world message. To do this, we take advantage of Artitas’s event bus and the `[Subscriber]` attribute.
 
