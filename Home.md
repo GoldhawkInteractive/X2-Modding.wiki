@@ -1,42 +1,44 @@
-## Table of Contents
+# Xenonauts 2 Modding Wiki
 
-- Quickstart
-  
-  - [[Data Mod Tutorial|xenonauts-2-tutorial-content]]
-  
-  - [[Code Mod Tutorial|xenonauts-2-tutorial-code]]
-  
-  - [[Mod definition|mod-definition]]
+Welcome to the comprehensive (?) modding guide for Xenonauts 2! This wiki covers everything you need to know about creating and managing mods for the game.
 
-- [[High Level Lifecycle of Xenonauts 2|high-level-lifecycle]]
-  
-  - [[Asset Structure|asset-structure]]
-- Assets
-  - [[Content Manager & Asset Loading|content-manager-usage]]
-  - [[Extending the Content Manager\|content-manager-extending]]
+## Getting Started
 
-## TODO
+New to modding Xenonauts 2? Start here:
 
-The following pages have not been setup yet and we welcome community input to fill them out! Please use PRs to provide suggestions.
+- **[[Data Mod Tutorial]]** - Learn to create content-only mods
+- **[[Code Mod Tutorial]]** - Build mods with custom code
+- **[[High Level Lifecycle of Xenonauts 2]]** - Understand how the game works
 
-- [[Compatibility and Testing|compatibility-and-testing]]
-  
-  - [[Ensuring Mods Work Together|ensuring-mods-work-together]]
-  - [[Troubleshooting Common Issues|troubleshooting-common-issues]]
-  - [[Best Practices for Mod Testing|best-practices-for-mod-testing]]
+## Core Systems
 
-- [[Community and Collaboration|community-and-collaboration]]
-  
-  - [[Finding the Xenonauts 2 Modding Community|finding-the-xenonauts-2-modding-community]]
-  - [[Collaborating on Large Mods|collaborating-on-large-mods]]
-  - [[Seeking Help and Feedback|seeking-help-and-feedback]]
+### Content Management
 
-- [[Tips and Tricks|tips-and-tricks]]
-  
-  - [[Streamlining Your Modding Workflow|streamlining-your-modding-workflow]]
-  - [[Common Pitfalls and Their Solutions|common-pitfalls-and-their-solutions]]
+Learn how Xenonauts 2 handles assets and data:
 
-- [[Resources and References|resources-and-references]]
-  
-  - [[Community-driven Resources|community-driven-resources]]
-  - [[External Tools and Utilities|external-tools-and-utilities]]
+- **[[Content Manager & Asset Loading]]** - How assets are loaded
+- **[[Extending the Content Manager]]** - Adding custom content types
+
+### Artitas ECS Framework
+
+Xenonauts 2 uses a custom inhouse ECS framework named Artitas. Essential reading:
+
+- **[[Introduction]]** - Get started with Artitas
+- **[[Concepts]]** - Core ECS concepts
+- **[[Design-Patterns]]** - Best practices and patterns
+
+## Navigation
+
+Use the **sidebar** to navigate through all available topics. The content is organized into logical sections:
+
+- **Quickstart** - Tutorials and getting started guides
+- **Core Systems** - Game architecture and technical details  
+- **Artitas ECS** - Complete documentation for the ECS framework
+
+## Need Help?
+
+- Check the **[[Artitas_FAQ]]** for common questions
+- Review **[[Common-Mistakes]]** to avoid pitfalls
+- Refer to **[[Technical Design]]** for deep technical details
+
+Happy modding!
