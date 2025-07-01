@@ -45,7 +45,7 @@ A project is defined in a JSON file under the game’s `.../strategy/projects/..
   - **Unlock prerequisites** (Variant `"Unlocks"`): Conditions that must be met for the project to become available (e.g. prior research completed, items obtained). These do **not** consume resources; they simply gate the availability.
   
   - **Cost prerequisites** (Variant `"Cost"`): Resources or time requirements that will be **consumed or expended** when the project is started or as it progresses (e.g. materials to be consumed, work-hours required).
-
+  
   Prerequisites are quite flexible and can represent logic such as:
 
 - **Previous projects**: requiring another research or project to be finished. This uses `ProjectPrerequisite` with a reference to the other project and a Status (usually `"Finished"`). Example: a laser weapon research might require the Alenium Generator research to be finished first. In JSON it appears as:
@@ -130,7 +130,7 @@ A project is defined in a JSON file under the game’s `.../strategy/projects/..
   - `"Automatic"` – the project does not require manual start; it will execute automatically (used for things like instant or background projects).
   
   - `"QueueMaxQuantity"` – allows specifying a quantity in one go (used for projects like disassembly where you might choose how many items to dismantle in a single project run).
-
+  
   The base templates set some of these defaults. For example, the base **Research** template is marked *Cancellable* and will notify when available, ensuring the game alerts you to new research opportunities. Engineering base is marked *Repeatable, Stackable, Cancellable*, etc., meaning manufacturing projects by default can be repeated and queued. If you create a one-time engineering project (like a singular facility upgrade), you might override these flags (e.g. remove Repeatable/Stackable). In our grenade upgrade example below, the project meta excludes Repeatable because it’s meant to be done once.
 
 - **ProgressPoints**: A component indicating the progress bar range for the project (min, current, max). This typically is defined in the parent template (e.g. a “duration3” template might set a moderate max value, whereas “duration7” sets a very large one). 
@@ -166,8 +166,8 @@ To add a new research project in your mod:
    - Use a duration preset: The game defines several `research_durationX.json` templates (0 through 9) which seem to correspond to different research lengths (possibly trivial to extremely long). For instance, `research_duration0.json` might be for very short projects (perhaps used by autopsies or instant projects), whereas higher numbers like `research_duration6.json` or `7.json` are for major projects. You can inspect these in the assets: they simply set a different ProgressPoints max value (e.g. duration4 = 5000, duration7 = 50000, etc.). By inheriting from one of these, you automatically set the research effort required.
    
    - You could also create your own custom parent template if you want a specific new category, but that’s usually unnecessary.
-
-  For example, if your project is a significant tech, you might do:
+   
+   For example, if your project is a significant tech, you might do:
 
 ```json
 "Parent": { "$content": "xenonauts-:-...-::-masters/projects/research/research_duration6.json" },
@@ -186,8 +186,8 @@ To add a new research project in your mod:
    - **Item requirements**: If the research needs an artifact, alien corpse, UFO data, etc., include an ItemsPrerequisite. Usually for research, you *don’t* consume the item (set `"Consumes": false`) because you only need a sample to study. Use `AggregateItemsPrerequisite` if the item could be in any base or you have multiple bases – this sums across all storage (the base game uses this to ensure e.g. an alien corpse in any base storage counts).
    
    - **Other conditions**: Perhaps the project only becomes available in a certain phase of the game or after a story event. You might use a ProjectPrerequisite linking to a hidden “phase” project. (The game uses hidden phase tracking projects in `masters/projects/phase.json` to gate content.) For example, many story researches require that the campaign is in a certain phase (Phase 4 in the UOO example).
-
-  Structure your prerequisites in JSON. For instance:
+   
+   Structure your prerequisites in JSON. For instance:
 
 ```json
 "$type": "Xenonauts.Strategy.Components.PrerequisitesComponent",
@@ -270,8 +270,8 @@ To add a new research project in your mod:
      ```
      
      (Most projects start in state "Setup" and then go to "Finished" when done, triggering EntryEffects at that point.)
-
-  If you don’t need any explicit effect (the research simply enables other content via prerequisites), you can omit ProjectStateMachineComponent entirely or leave it as inherited (the base might have a default with none or trivial effects).
+   
+   If you don’t need any explicit effect (the research simply enables other content via prerequisites), you can omit ProjectStateMachineComponent entirely or leave it as inherited (the base might have a default with none or trivial effects).
 
 7. **Finalize and integrate**: Save your JSON. If your mod requires a manifest or registration of new assets, ensure your new project file is included. In many cases, Xenonauts 2 will automatically merge the mod content if placed in the correct folder structure. Once in game, your project should appear in the Research screen when its unlock prerequisites are satisfied.
 
@@ -324,8 +324,8 @@ Adding an engineering (workshop) project follows a similar process with some dif
      - **Work hours**: Include an `OperationPointsPrerequisite` with a value representing the total engineering effort required. You can estimate this by looking at similar projects in game. For instance, building a basic vehicle might be 250000, a complex aircraft might be much higher. If your project is small (like assembling a weapon), it could be on the order of a few thousand or tens of thousands. This number combined with the `ProgressPoints` from the parent template and the number of engineers will determine how many days the project takes. (If unsure, use an existing project as a template; for example, if you add a new grenade type, see plasma grenade project cost which is 300000 operation points and 15 alenium.)
      
      - **Other costs**: Possibly money or other resources if the game had them – Xenonauts 2’s data doesn’t explicitly list a money cost in the project JSON (the economy might be simplified or handled elsewhere). If needed, you might simulate a money cost by requiring an “item” that represents money or by scripting an effect that deducts funds on completion. But typically Xenonauts 2 did not charge money for projects in the data we see (it might be handled by a separate economy system).
-
-  Just like research, wrap these in the PrerequisitesComponent array. Ensure you mark resource ones as `"Cost"` variant. The engine will likely deduct those items when you start the project. If the player lacks them, the project either won’t start or will pause until they are available (depending on how Xenonauts 2 handles deficits – likely it prevents starting until you have them).
+   
+   Just like research, wrap these in the PrerequisitesComponent array. Ensure you mark resource ones as `"Cost"` variant. The engine will likely deduct those items when you start the project. If the player lacks them, the project either won’t start or will pause until they are available (depending on how Xenonauts 2 handles deficits – likely it prevents starting until you have them).
 
 5. **Project Meta flags**: By default inherited from engineering base, your project will be Repeatable and Stackable. **If your project produces a consumable or equipment, you probably want it repeatable** (so the player can manufacture it as many times as needed). This is correct for most manufacturing projects (weapons, ammo, armor, vehicles, etc.). The UI will then allow choosing quantity or re-queuing.
    
@@ -354,8 +354,8 @@ Adding an engineering (workshop) project follows a similar process with some dif
    - For upgrade-type projects (like our grenade upgrade example): use `UpgradeItemsEffect` as shown in the Fusion Grenades project. You list each old item (the "From") and what it becomes (the "To"). This automatically replaces all instances. If your mod has a project like “Upgrade all Laser Weapons to Improved Laser Weapons”, you would enumerate all the basic laser weapons ammo/equipment in From and their improved counterparts in To, so that when done, soldiers’ inventories and stores reflect the new gear.
    
    - Multiple effects can be combined. They are executed in order listed. If some effects target specific bases or require selectors, use the appropriate selectors (e.g. `PlayerSelector` for the player global context, `MyGeoBaseSelector` for the base where project was built if needed, etc.). The ARES effect uses two selectors (Arg0 as Player, Arg1 as the Base) because it needs to generate the vehicle at the base that built it. For standard items, you might just add to Player’s storage across all bases or specifically to the base that initiated the project – depending on design. (By default, manufactured items likely appear in the base that built them; to replicate that, include a base selector.)
-
-  Structure the effects in the JSON under the ProjectStateMachineComponent as described for research. For example, a simple manufacturing project to produce a new rifle might have:
+   
+   Structure the effects in the JSON under the ProjectStateMachineComponent as described for research. For example, a simple manufacturing project to produce a new rifle might have:
 
 ```json
 "EntryEffects": {
@@ -364,20 +364,18 @@ Adding an engineering (workshop) project follows a similar process with some dif
       "Arg0Selector": { "Player": "xenonauts", "$type": "Xenonauts.Strategy.Data.EntitySelectors.PlayerSelector" },
       "Arg1Selector": { "Target": null, "$type": "Xenonauts.Strategy.Data.EntitySelectors.MyGeoBaseSelector" },
       "Effect": {
-        "Quantity": { "_min": 1.0, "_val": 1.0, "_max": 1.0 },
-        "TemplateRef": { "$content": "xenonauts-:-...-::-item/weapon/my_new_rifle.json" },
+        "Quantity": 1.0,
+        "Item": { "$content": "xenonauts-:-...-::-item/weapon/my_new_rifle.json" },
         "IgnoreCost": true,
         "Delayed": false,
         "Randomize": false,
-        "$type": "Xenonauts.Strategy.Data.EntityEffects.GenerateItemEffect"
+        "$type": "Xenonauts.Strategy.Data.EntityEffects.DeltaItemEffect"
       },
       "$type": "Strategy.Data.EntityEffects.BinaryArgsDelegateEffect"
     }
   ]
 }
 ```
-
-  (Note: I'm hypothesizing a `GenerateItemEffect` or similar; if not present, `AddItemEffect` could be used instead. The key is to deliver the item to the correct base or player inventory.)
 
 7. **Test and iterate**: Once the data is in place, test in-game. Ensure that:
    
@@ -460,7 +458,3 @@ Let's look at a few real Xenonauts 2 project examples and how they utilize these
   - *Effects*: Instead of directly granting items, it unlocks the ability to produce various laser weapons and provides infinite ammo. In data, this is represented by multiple `DeltaItemEffect` entries setting ammo items to infinite in stores, and `AddItemToGeoBaseRequisitionEffect` entries for those items. Essentially, once you complete Laser Weaponry, all laser weapon ammo is available (so your weapons can be used; presumably the weapons themselves still need manufacturing projects which are now unlocked because they have this research as a prerequisite).
   
   - *Meta*: Standard research meta (notifications, not repeatable).
-
-
-
-
