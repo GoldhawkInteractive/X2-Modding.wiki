@@ -31,9 +31,9 @@ Learn how Xenonauts 2 handles assets and data:
 
 Xenonauts 2 uses a custom inhouse ECS framework named Artitas. Essential reading:
 
-- **[[Introduction]]** - Get started with Artitas
-- **[[Concepts]]** - Core ECS concepts
-- **[[Design-Patterns]]** - Best practices and patterns
+- **[[Artitas ECS Introduction|Introduction]]** - Get started with Artitas
+- **[[Artitas ECS Core Concepts|Concepts]]** - Core ECS concepts
+- **[[Artitas ECS Design Patterns|Design-Patterns]]** - Best practices and patterns
 
 ## Navigation
 
