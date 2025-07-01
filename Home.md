@@ -10,6 +10,14 @@ New to modding Xenonauts 2? Start here:
 - **[[xenonauts-2-tutorial-code]]** - Build mods with custom code
 - **[[high-level-lifecycle]]** - Understand how the game works
 
+## X2-101: Understanding Xenonauts 2
+
+Quick overviews of key game systems:
+
+- **[[Strategy Screen Systems Overview|x2-101-strategy-screen-systems]]** - Base management, research, manufacturing
+- **[[Ground Combat Systems Overview|x2-101-ground-combat-screen-systems]]** - Tactical combat mechanics  
+- **[[ECS Components & Archetypes Overview|x2-101-ecs-components-archetypes]]** - Entity system structure
+
 ## Core Systems
 
 ### Content Management
