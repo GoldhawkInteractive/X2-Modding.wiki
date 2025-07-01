@@ -6,9 +6,9 @@ Welcome to the comprehensive (?) modding guide for Xenonauts 2! This wiki covers
 
 New to modding Xenonauts 2? Start here:
 
-- **[[Data Mod Tutorial]]** - Learn to create content-only mods
-- **[[Code Mod Tutorial]]** - Build mods with custom code
-- **[[High Level Lifecycle of Xenonauts 2]]** - Understand how the game works
+- **[[xenonauts-2-tutorial-content]]** - Learn to create content-only mods
+- **[[xenonauts-2-tutorial-code]]** - Build mods with custom code
+- **[[high-level-lifecycle]]** - Understand how the game works
 
 ## Core Systems
 
@@ -16,8 +16,8 @@ New to modding Xenonauts 2? Start here:
 
 Learn how Xenonauts 2 handles assets and data:
 
-- **[[Content Manager & Asset Loading]]** - How assets are loaded
-- **[[Extending the Content Manager]]** - Adding custom content types
+- **[[content-manager-usage]]** - How assets are loaded
+- **[[content-manager-extending]]** - Adding custom content types
 
 ### Artitas ECS Framework
 
