@@ -18,6 +18,12 @@ Quick overviews of key game systems:
 - **[[Ground Combat Systems Overview|x2-101-ground-combat-screen-systems]]** - Tactical combat mechanics  
 - **[[ECS Components & Archetypes Overview|x2-101-ecs-components-archetypes]]** - Entity system structure
 
+## Adding specific content
+
+This section is to be extended as new content guides come in:
+
+- [[Adding in new Projects (Research/Engineering)|content-adding_projects]]
+
 ## Core Systems
 
 ### Content Management
