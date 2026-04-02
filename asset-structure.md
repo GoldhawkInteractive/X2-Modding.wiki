@@ -67,7 +67,7 @@ Below are the first two levels of subdirectories under `template/` per screen, w
   
   - **`item/`** – Ground combat **item** templates, covering weapons, armor, and equipment used in tactical missions. These are often organized by item type. For example, `item/armour/`, `item/weapon`, etc.
   
-  - **`masters/`** – **Master prototype** templates for ground combat. “Masters” are base template definitions usually used for inheritance or as archetypes. For instance, `masters/actor/` might hold base actor templates (common properties for all soldiers or all aliens), and `masters/item/` might hold base item templates (shared properties for weapons, etc.). These master JSONs aren’t directly used in-game but define default values that other templates derive from. 
+  - **`masters/`** – **Master prototype** templates for ground combat. “Masters” are base template definitions used for inheritance or as archetypes. For instance, `masters/actor/` holds base actor templates (common properties for all soldiers or all aliens), and `masters/item/` holds base item templates (shared properties for weapons, etc.). These master JSONs aren’t directly used in-game but define default values that other templates derive from. 
   
   - **`weights/`** – Contains **AI** **weight tables** in JSON form. 
   
@@ -87,7 +87,7 @@ Below are the first two levels of subdirectories under `template/` per screen, w
   
   - **`xenopedia_entries/`** – Templates for **Xenopedia** articles (in-game encyclopedia/lore entries). Each Xenopedia entry is a template containing the title, text, images, etc., for a lore or research entry unlocked during gameplay. 
   
-  - **`geo_regions/`** – Definitions of geographic regions on Earth (for the Geoscape). These templates likely define areas of the globe, nation groupings, funding regions, etc. They are used by the strategy layer for UFO activity, funding, and territory control mechanics but also biome distribution etc.
+  - **`geo_regions/`** – Definitions of geographic regions on Earth (for the Geoscape). These templates define areas of the globe (e.g. Africa, Western Europe, Soviet Union, Asia Pacific, etc.), including biome distribution tables, funding values, regional relations, and supporter links. They are used by the strategy layer for UFO activity, funding, and territory control mechanics.
 
 ## Data Directory Structure (Detailed)
 
@@ -99,7 +99,7 @@ The `xenonauts/data/` directory contains supporting data files in JSON (and some
   
   - **`taxonomies/`** – Taxonomy definitions. Taxonomies are hierarchical categorizations of game objects (for instance, categorizing aliens into species, weapons into classes, etc.). JSON files here (type `TaxonomyDefinition`) define those category trees for use in game logic and the editor.
   
-  - **`constants/`** – Game constant values. These JSON files (type `SerializedConstants`) contain tunable constants (balance numbers, gameplay tuning values) that can be loaded and easily tweaked. Instead of hard-coding values, the game reads them from here – things like damage formulas or economic constants might live in these files.
+  - **`constants/`** – Game constant values. These JSON files (type `SerializedConstants`) contain tunable constants (balance numbers, gameplay tuning values) that can be loaded and easily tweaked. Instead of hard-coding values, the game reads them from here -- this includes damage formulas, economic constants, and other balance parameters.
   
   - **`localization/`** – Localization data. Within this, the **`locales/`** subfolder holds CSV files for each language’s strings. (e.g. `localization/locales/en.csv`, `fr.csv`, etc.). These CSVs (type `LocalizationTable`) contain all the translated text for the game’s UI and dialogues. Additionally, the root `localization/` folder may contain `master.xlsx` or other source files for translations (which are excluded from the game build).
   

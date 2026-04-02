@@ -64,6 +64,8 @@ The core of every Xenonauts 2 code mod is a class that implements `Common.Moddin
 
 - **`OnWorldCreate(IModLifecycle.Section section, WeakReference<World> world)`** – Called whenever the game creates a new “World” (game state) for a section (e.g. Strategy, GroundCombat, AirCombat). This is where you can inject your custom game logic into the world.
 
+- **`GetRequiredAssets(IModLifecycle.Section section)`** – Returns an `IEnumerable<Descriptor>` of dynamic assets your mod requires for a given section (e.g. Strategy or GroundCombat). The game calls this to know which assets to load before the section starts. Return an empty enumerable if your mod has no dynamic asset requirements.
+
 - **`OnWorldDispose(IModLifecycle.Section section, WeakReference<World> world)`** – Called when a world is about to be disposed (e.g. leaving a game screen).
 
 Let’s create our mod lifecycle class. In the template, this is a file like **X2ExampleModLifecycle.cs**; for this tutorial, we’ll name it **HelloModLifecycle.cs**. It should be a public class implementing `IModLifecycle`.
@@ -71,11 +73,15 @@ Let’s create our mod lifecycle class. In the template, this is a file like **X
 **Example – HelloModLifecycle.cs:**
 
 ```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Artitas.Utils;
+using Common.Content;
 using Common.Modding;
 using HarmonyLib;
-using Artitas.Utils;
 using log4net;
-using System.Reflection;
 
 namespace HelloWorldMod {
     public class HelloModLifecycle : IModLifecycle {
@@ -103,6 +109,12 @@ namespace HelloWorldMod {
                 world.RegisterSystem<HelloWorldSystem>();
                 Log.Info("[HelloMod] HelloWorldSystem added to Strategy world.");
             }
+        }
+
+        public IEnumerable<Descriptor> GetRequiredAssets(IModLifecycle.Section section) {
+            // Return any dynamic asset descriptors your mod needs for the given section.
+            // Our simple mod has no dynamic asset requirements.
+            return Enumerable.Empty<Descriptor>();
         }
 
         public void OnWorldDispose(IModLifecycle.Section section, WeakReference<Artitas.World> worldRef) {
@@ -205,11 +217,15 @@ Suppose we want to log a message right after the game’s main `XenonautsMain.St
 
 ```csharp
 using HarmonyLib;
-using UnityEngine;  // for Debug.Log
+using Artitas;
+using System.Reflection;
+using Artitas.Utils;
+using UnityEngine;
 
 namespace HelloWorldMod.Patches {
     [HarmonyPatch(typeof(Xenonauts.XenonautsMain), "Start")]
     public static class HelloPatch {
+    
          private static readonly ILog Log = ArtitasLogger.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         [HarmonyPostfix]

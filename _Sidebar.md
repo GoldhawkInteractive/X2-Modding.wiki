@@ -4,6 +4,7 @@
     * [[Data Mod Tutorial|xenonauts-2-tutorial-content]]
     * [[Code Mod Tutorial|xenonauts-2-tutorial-code]]
     * [[Mod definition|mod-definition]]
+    * [[Debugging|debugging]]
   * **Content**
     * [[Adding in new Projects (Research/Engineering)|content-adding_projects]]
   * **Xenonauts 2 - 101**
@@ -16,6 +17,9 @@
     * [[Content Manager & Asset Loading|content-manager-usage]]
     * [[Extending the Content Manager|content-manager-extending]]
   * [[Technical Design|technical-design]]
+  * **Reference**
+    * [[GameAPI Reference|gameapi-reference]]
+    * [[Event Reference|event-reference]]
 
 * **Artitas ECS**
   

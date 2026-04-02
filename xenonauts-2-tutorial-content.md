@@ -115,7 +115,7 @@ With the folder and manifest set up, we’re ready to add content to the mod!
 
 Now we’ll create a simple example mod within **MyFirstMod**. This mod will adjust the cover protection value of *“Full Cover”* in ground combat. It’s a classic “Hello World” for Xenonauts 2 modding – a small change that’s easy to test.
 
-**What is a “blueprint” template?** In Xenonauts 2, environmental objects like cover are defined as **blueprint templates** (under the *blueprints* category). For instance, low walls, rocks, and other cover objects have templates that define how much protection they offer. In the base game, a *Full Cover* object might stop 60% of incoming fire by default【30†source】. We’ll change that to 80% to see the effect.
+**What is a “blueprint” template?** In Xenonauts 2, environmental objects like cover are defined as **blueprint templates** (under the *blueprints* category). For instance, low walls, rocks, and other cover objects have templates that define how much protection they offer. In the base game, a *Full Cover* object stops 60% of incoming fire by default. We’ll change that to 80% to see the effect.
 
 Follow these steps:
 
@@ -199,7 +199,7 @@ For our second example, let’s modify a weapon’s stats. This will show how to
 
 1. **Identify the Weapon Template:** In the base game assets (`xenonauts` content pack), weapons used in Ground Combat are defined under `template/groundcombat/item/weapon/`. The ballistic rifle’s template file is `ballistic_rifle.json` in that directory.
    
-   Opening the base `ballistic_rifle.json` reveals that it **inherits from** a master template `weapon_primary.json` (the generic template for primary weapons) and has a component for damage with value 34.0 (likely meaning 34 damage). We want to override that value.
+   Opening the base `ballistic_rifle.json` reveals that it **inherits from** a master template `weapon_primary.json` (the generic template for primary weapons) and has a component for damage with value 34.0 (i.e. 34 damage). We want to override that value.
    
    *Side note:* Many weapons have a **strategy counterpart** template (for their strategic properties like cost, ammo, etc.) and a **groundcombat template** (for combat stats like damage, accuracy, etc.). The ballistic_rifle has a Ground Combat template and also a Strategy template (for inventory and manufacturing). Since we’re only changing damage (a combat property), we’ll override the Ground Combat template. (For a completely new weapon, you’d usually create both, but that’s beyond our simple example.)
 
@@ -266,7 +266,7 @@ For a final example, let’s modify the stats of a unit – specifically the **M
    `xenonauts/template/strategy/actor/combatant/mechanical/xenonauts/mars/default.json`.  
    (Under species “mechanical”, faction “xenonauts”, role "mars", the file `default.json` contains the stats.)
    
-   In the base data, the MARS might have 100 HP (with min=max=100, meaning it always has 100; otherwise it would randomize between the min and max). We’ll change it so it can have more – say 200 HP.
+   In the base data, the MARS has 100 HP (with min=max=100, meaning it always has exactly 100; otherwise it would randomize between the min and max). We’ll change it so it has more -- say 200 HP.
 
 2. **Create the Folder Path:** In your mod folder under `template/strategy/actor/combatant/mechanical/mars/`, create folders for the path leading to `default.json`. Specifically: `mechanical/xenonauts/` then place **`mars.json`** there.
    
@@ -370,7 +370,7 @@ With all the files in place, it’s time to see your mod in action!
 
 - **Testing Your Changes:** It’s highly recommended to test your mod changes in a controlled scenario. You can create a quick custom mission or use the game’s debug options (if available) to spawn items or units. This helps verify your mod works as intended. For example, to test a new weapon, you might give it to a soldier at game start (possibly via editing a loadout template or using the developer console) rather than waiting to research it. For our simple changes above, starting a new game and checking known stats was sufficient.
 
-- **Documentation and Examples:** The Xenonauts 2 devs have provided some official modding documentation and example mods (like the cover mod and health mod we mimicked). These are extremely useful references. Don’t hesitate to open the base game’s JSON files or the official examples to learn how something is configured. You’ll find lots of patterns you can follow. Comments in those files (if any) and naming conventions can give clues about what various components do. There’s also likely a community Wiki or Discord where modders share knowledge — a great resource if you get stuck or want to do more advanced modding.
+- **Documentation and Examples:** The Xenonauts 2 devs have provided some official modding documentation and example mods (like the cover mod and health mod we mimicked). These are extremely useful references. Don’t hesitate to open the base game’s JSON files or the official examples to learn how something is configured. You’ll find lots of patterns you can follow. Comments in those files (if any) and naming conventions can give clues about what various components do. There is also a community Discord where modders share knowledge -- a great resource if you get stuck or want to do more advanced modding.
 
 - **Be Careful with Updates:** If the game updates to a new version, your mod may need updates too, especially if the developers change the structure or expected values in the templates you touched. Because we used the Parent inheritance method, minor base game changes will carry over (since you inherit new base data except the parts you override). But major changes (like renaming components or balancing values) might require you to revisit your mod. Keep an eye on patch notes for anything related to things your mod alters.
 

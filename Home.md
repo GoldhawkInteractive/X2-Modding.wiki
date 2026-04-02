@@ -1,6 +1,6 @@
 # Xenonauts 2 Modding Wiki
 
-Welcome to the comprehensive (?) modding guide for Xenonauts 2! This wiki covers everything you need to know about creating and managing mods for the game.
+Welcome to the modding guide for Xenonauts 2! This wiki covers everything you need to know about creating and managing mods for the game.
 
 ## Getting Started
 
@@ -49,8 +49,16 @@ Use the **sidebar** to navigate through all available topics. The content is org
 - **Core Systems** - Game architecture and technical details  
 - **Artitas ECS** - Complete documentation for the ECS framework
 
+## Reference
+
+API and event catalogs for code modders:
+
+- **[[GameAPI Reference|gameapi-reference]]** - All public game methods available to mods
+- **[[Event Reference|event-reference]]** - Events, reports, and commands you can subscribe to
+
 ## Need Help?
 
+- Check the **[[Debugging|debugging]]** guide for troubleshooting
 - Check the **[[Artitas_FAQ]]** for common questions
 - Review **[[Common-Mistakes]]** to avoid pitfalls
 - Refer to **[[Technical Design]]** for deep technical details

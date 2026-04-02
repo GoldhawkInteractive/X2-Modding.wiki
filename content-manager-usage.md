@@ -36,20 +36,20 @@ To request or refer to an asset in Xenonauts 2, you will typically use an **Asse
   
   - NOTE: By default, assets **must** be discovered and loaded in the loading phase and are not loaded adhoc.
 
-**Creating an AssetReference:** Use the `AssetReference.Asset<T>(name, screen, source, contentPackPath)` factory to create a reference. For example, to reference a Main Menu camera prefab (a Unity `GameObject`) located at path `item/ammo/alien_mag_clip` in the MainMenu content folder, you would do:
+**Creating an AssetReference:** Use the `AssetReference.Asset<T>(name, screen, source, contentPackPath)` factory to create a reference. For example, to reference a Main Menu camera prefab (a Unity `GameObject`) located at path `camera/default_camera` in the MainMenu content folder, you would do:
 
 ```csharp
-public static AssetReference<Template> MAIN_MENU_CAMERA 
-    = AssetReference.Asset<Template>("item/ammo/alien_mag_clip", GameScreens.GroundCombat);
+public static AssetReference<GameObject> MAIN_MENU_CAMERA 
+    = AssetReference.Asset<GameObject>("camera/default_camera", GameScreens.MainMenu);
 ```
 
 This static reference (from the Xenonauts 2 code) defines a `GameObject` asset reference. Here:
 
-- `"item/ammo/alien_mag_clip"` is the asset’s path/name (relative to the content folder for that screen).
+- `"camera/default_camera"` is the asset’s path/name (relative to the content folder for that screen).
   
   - **NOTE**: You do not need to provide the extension of the file - it will be matched based on the asset type.
 
-- `GameScreens.GroundCombat` is an enum value identifying the screen or context (which the ContentManager uses as a subdirectory like "groundcombat" in the core content pack).
+- `GameScreens.MainMenu` is an enum value identifying the screen or context (which the ContentManager uses as a subdirectory like "mainmenu" in the core content pack).
 
 - The `source` and `contentPackPath` are omitted in this example, defaulting to `Source.Default` (meaning “look in the default locations”) and no specific pack (meaning “use any enabled content pack, priority based”).
 
@@ -202,8 +202,121 @@ In gated scenarios, the game’s flow ensures assets are loaded before they are 
 
 By understanding the ContentManager’s workflow and using AssetReferences properly, you can load mod assets safely and efficiently, avoiding the pitfalls of Unity’s default loading in a multi-source (base + mod) environment. In summary: **declare what you need, let the ContentManager load it for you, and use ContentManager APIs for any dynamic cases.** This ensures your mod integrates with Xenonauts 2’s content pipeline and plays nicely with other mods and the game’s performance expectations.
 
+## Asset Reference Path Format (Compressed Format)
+
+When you browse the base-game JSON template files you will encounter strings such as:
+
+```
+"ST-::-masters/projects/engineering/engineering_duration4.json"
+"GC-::-blueprints/xenonautbase/common/export/rooms_13x13/storeroom_13x13/storeroom_13x13.json"
+"NL-::-ui/tooltip/item/weapon/tooltip_none.prefab"
+```
+
+These are **compressed asset reference paths** -- a compact serialization of an `AssetDescriptor` into a single string. The game uses them wherever a JSON field holds an `AssetReference<T>`. Understanding the format is important because you will use it in your own mod templates whenever you need to refer to another template, texture, prefab, or any other asset.
+
+### Format Variants
+
+The compressed format supports four variants (parsed by a single regex in `AssetDescriptor.COMPRESSED_FORMAT_REGEX`):
+
+| # | Pattern | Example |
+|---|---------|---------|
+| 1 | `{ScreenCode}-::-{RelativePath}` | `ST-::-item/alenium.json` |
+| 2 | `{ScreenType}.{Screen}-::-{RelativePath}` | `Xenonauts.GameScreens.Strategy-::-item/alenium.json` |
+| 3 | `{ContentPack}-:-{ScreenCode}-::-{RelativePath}` | `xenonauts-:-ST-::-item/alenium.json` |
+| 4 | `{ContentPack}-:-{ScreenType}.{Screen}-::-{RelativePath}` | `xenonauts-:-Xenonauts.GameScreens.Strategy-::-item/alenium.json` |
+
+The two delimiters are:
+
+- **`-::-`** separates the screen identifier from the relative asset path.
+- **`-:-`** separates an optional content pack name from the screen identifier.
+
+### Screen Codes
+
+The game maps the following shorthand screen codes to the `Xenonauts.GameScreens` enum:
+
+| Screen Code | GameScreens Enum Value | Used For |
+|-------------|----------------------|----------|
+| `ST` | `Xenonauts.GameScreens.Strategy` | Geoscape / Strategy layer assets |
+| `GC` | `Xenonauts.GameScreens.GroundCombat` | Ground Combat assets |
+| `MM` | `Xenonauts.GameScreens.MainMenu` | Main Menu assets |
+| `NL` | *(null screen)* | Screen-independent / shared assets |
+
+`NL` is a special code meaning "no screen context" (null). Use it for assets that are not tied to any particular game screen, such as shared UI prefabs or global variable templates. Note that `AirCombat` and other screens not listed above do not have a shorthand code; for those you must use the fully qualified enum form (e.g. `Xenonauts.GameScreens.AirCombat`).
+
+### Recommended Format for Mods
+
+**Always use the screen-code format without a content pack prefix** (variant 1 from the table above):
+
+```
+{ScreenCode}-::-{RelativePath}
+```
+
+For example:
+
+```json
+"ST-::-item/alenium.json"
+"GC-::-blueprints/simple/cover/full/cover_full.json"
+"NL-::-global_variables/my_global_var.json"
+```
+
+This is the recommended format because:
+
+1. **No hardcoded content pack name.** If you omit the content pack prefix (`-:-`), the ContentManager will search all active content packs using priority ordering. This means your mod template can reference base-game assets (or assets from other mods) without hardcoding `xenonauts` or any specific mod folder name. When the game resolves the reference, it checks enabled content packs in priority order and uses the first match.
+
+2. **Short and readable.** The two-letter screen codes (`ST`, `GC`, `MM`, `NL`) are far more compact than the full enum type string.
+
+3. **Matches the base game convention.** The vast majority of the base game’s own template files already use this format.
+
+If you need to force a reference to resolve to a specific content pack (rare, but possible), you can include the content pack prefix: `my_mod-:-ST-::-path/to/asset.json`. This locks the reference to your mod’s content pack only.
+
+### How the Game Parses the Format
+
+The parsing logic lives in `AssetDescriptor.ConstructFromCompressedFormat` (in `AssetDescriptor.cs`). When the JSON deserializer encounters a string value where an `AssetReference<T>` is expected, it:
+
+1. Matches the string against the regex `^(?:(?<contentPack>.+)-:-)?(?<screen>.+?)-::-(?<path>.+)$`.
+2. Extracts the optional `contentPack` group, the `screen` group, and the `path` group.
+3. Resolves `screen`: if it matches a known screen code (`ST`, `GC`, `MM`, `NL`), it maps directly to the corresponding `GameScreens` enum value (or null for `NL`). If it contains a dot, it is parsed as a fully qualified `{EnumType}.{EnumValue}`.
+4. Constructs an `AssetDescriptor` with the resolved screen, relative path, and (if present) content pack constraint.
+5. At load time, the ContentManager resolves this descriptor against active content packs to find the actual file.
+
+### Serialization: What Gets Written
+
+When the game serializes an `AssetReference<T>` back to JSON (via `AssetReferenceConverter.TrySerialize`), it always writes the compressed format **without a content pack**. If a screen code mapping exists, it uses the short code; otherwise it falls back to the fully qualified enum string. This means that even if you originally wrote a long-form reference, a round-trip through the serializer will shorten it.
+
+### Full Example
+
+Here is a snippet from a Strategy template (`vehicle_ares.json`) showing compressed references in context:
+
+```json
+{
+  "Parent": {
+    "$content": "ST-::-masters/projects/engineering/engineering_duration4.json",
+    "$t": "ar_Template"
+  },
+  "_components": [
+    {
+      "$content": "ST-::-ui/engineering/vehicle_ares.png",
+      "$t": "Portrait"
+    },
+    {
+      "Item": {
+        "$content": "ST-::-item/alenium.json",
+        "$t": "ar_Template"
+      }
+    },
+    {
+      "$content": "NL-::-ui/tooltip/item/weapon/tooltip_none.prefab",
+      "$t": "TooltipReference",
+      "$valuetypekey": "ar_GameObject"
+    }
+  ]
+}
+```
+
+Note how Strategy-screen assets use `ST-::-`, Ground Combat assets use `GC-::-`, and screen-independent assets use `NL-::-`, all without specifying a content pack.
+
 ### References
 
-- Xenonauts 2 ContentManager and references system in code: *GHI-common* repository – e.g., ContentManager scanning static `IAssetReference` fields and AssetReference usage in game screens.
+- Xenonauts 2 ContentManager and references system in code: *GHI-common* repository -- e.g., ContentManager scanning static `IAssetReference` fields and AssetReference usage in game screens.
 
-- Xenonauts 2 mod loading example (enabling a mod’s assemblies) – shows explicit `IsLoaded` check and `Load` call.
+- Xenonauts 2 mod loading example (enabling a mod’s assemblies) -- shows explicit `IsLoaded` check and `Load` call.
