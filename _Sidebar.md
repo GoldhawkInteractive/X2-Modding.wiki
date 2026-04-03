@@ -1,30 +1,40 @@
 * [[Home]]
   
-  * **Quickstart**
+  * **Getting Started**
     * [[Data Mod Tutorial|xenonauts-2-tutorial-content]]
     * [[Code Mod Tutorial|xenonauts-2-tutorial-code]]
-    * [[Mod definition|mod-definition]]
+    * [[Mod Definition|mod-definition]]
     * [[Debugging|debugging]]
-  * **Content**
-    * [[Adding in new Projects (Research/Engineering)|content-adding_projects]]
-    * [[Common Modding Recipes|modding-recipes]]
-  * **Xenonauts 2 - 101**
-    * [[High Level Lifecycle of Xenonauts 2|high-level-lifecycle]]
+  * **How Templates Work**
+    * [[Template Structure & Inheritance|templates-overview]]
+    * [[The Type System ($t / $type)|technical-design#type-serialization-and-the-t--type-system]]
+    * [[Asset Paths & Naming|asset-structure]]
+  * **Data Modding Guides**
+    * [[Adding Weapons & Ammo|content-weapons]]
+    * [[Modifying Soldiers & Stats|content-soldiers]]
+    * [[Research & Engineering Projects|content-adding_projects]]
+    * [[Difficulty & Balance|content-difficulty]]
+  * **Understanding the Game**
+    * [[High Level Lifecycle|high-level-lifecycle]]
+    * [[Content Manager & Asset Loading|content-manager-usage]]
+    * [[Extending the Content Manager|content-manager-extending]]
     * [[ECS Components & Archetypes|x2-101-ecs-components-archetypes]]
     * [[Strategy Screen Systems|x2-101-strategy-screen-systems]]
     * [[Ground Combat Systems|x2-101-ground-combat-screen-systems]]
-  * **Assets**
-    * [[Asset Structure|asset-structure]]
-    * [[Content Manager & Asset Loading|content-manager-usage]]
-    * [[Extending the Content Manager|content-manager-extending]]
+  * **Code Modding**
+    * [[Working with the GameAPI|code-modding-gameapi]]
+    * [[Working with Events|code-modding-events]]
   * [[Technical Design|technical-design]]
   * **Reference**
     * [[GameAPI Reference|gameapi-reference]]
     * [[Event Reference|event-reference]]
+    * [[Component Reference|component-reference]]
+    * [[Effects Reference|effect-reference]]
+    * [[Prerequisites Reference|prerequisite-reference]]
+    * [[Selectors Reference|selector-reference]]
 
 * **Artitas ECS**
   
-  * [[Core]]
   * [[Introduction]]
   * [[Concepts]]
     * [[World|Concepts#world]]
@@ -33,6 +43,7 @@
       * [[Filter|Concepts#filter]]
     * [[Template|Concepts#template]]
     * [[Archetype]]
+  * [[Core]]
   * Features
     * [[Code-Generation]]
     * [[Relationships]] 

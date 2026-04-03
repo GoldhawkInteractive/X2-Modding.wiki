@@ -2,66 +2,85 @@
 
 Welcome to the modding guide for Xenonauts 2! This wiki covers everything you need to know about creating and managing mods for the game.
 
+## Quick Start -- What do you want to do?
+
+| I want to... | Start here |
+|---|---|
+| **Tweak game balance** (damage, HP, costs) | [[Data Mod Tutorial|xenonauts-2-tutorial-content]] then [[Difficulty & Balance|content-difficulty]] |
+| **Add new weapons, armor, or items** | [[Data Mod Tutorial|xenonauts-2-tutorial-content]] then [[Adding Weapons & Ammo|content-weapons]] |
+| **Add research or engineering projects** | [[Data Mod Tutorial|xenonauts-2-tutorial-content]] then [[Research & Engineering Projects|content-adding_projects]] |
+| **Modify soldier stats** | [[Data Mod Tutorial|xenonauts-2-tutorial-content]] then [[Modifying Soldiers & Stats|content-soldiers]] |
+| **Write C# code mods** | [[Code Mod Tutorial|xenonauts-2-tutorial-code]] then [[Working with the GameAPI|code-modding-gameapi]] |
+| **Understand how the game works** | [[High Level Lifecycle|high-level-lifecycle]] then [[ECS Components & Archetypes|x2-101-ecs-components-archetypes]] |
+
 ## Getting Started
 
 New to modding Xenonauts 2? Start here:
 
-- **[[xenonauts-2-tutorial-content]]** - Learn to create content-only mods
-- **[[xenonauts-2-tutorial-code]]** - Build mods with custom code
-- **[[high-level-lifecycle]]** - Understand how the game works
+- **[[Data Mod Tutorial|xenonauts-2-tutorial-content]]** -- Create your first content-only mod (no coding required)
+- **[[Code Mod Tutorial|xenonauts-2-tutorial-code]]** -- Build mods with custom C# code and Harmony patching
+- **[[Mod Definition|mod-definition]]** -- Manifest format, mod structure, and load order
+- **[[Debugging|debugging]]** -- Log files, troubleshooting, and debugging tools
 
-## X2-101: Understanding Xenonauts 2
+## How Templates Work
 
-Quick overviews of key game systems:
+Templates are the core data format -- every game entity is a JSON template file. Essential reading for all modders:
 
-- **[[Strategy Screen Systems Overview|x2-101-strategy-screen-systems]]** - Base management, research, manufacturing
-- **[[Ground Combat Systems Overview|x2-101-ground-combat-screen-systems]]** - Tactical combat mechanics  
-- **[[ECS Components & Archetypes Overview|x2-101-ecs-components-archetypes]]** - Entity system structure
+- **[[Template Structure & Inheritance|templates-overview]]** -- How templates, components, and Parent inheritance work
+- **[[Asset Paths & Naming|asset-structure]]** -- Asset type directories and naming conventions
 
-## Adding specific content
+## Data Modding Guides
 
-This section is to be extended as new content guides come in:
+Step-by-step guides for common modding tasks:
 
-- [[Adding in new Projects (Research/Engineering)|content-adding_projects]]
-- [[Common Modding Recipes|modding-recipes]] -- Practical step-by-step guides for weapons, stats, balance, and more
+- **[[Adding Weapons & Ammo|content-weapons]]** -- GC/ST templates, fire modes, ammo types
+- **[[Modifying Soldiers & Stats|content-soldiers]]** -- Stat ranges, profiles, actor hierarchy
+- **[[Research & Engineering Projects|content-adding_projects]]** -- Prerequisites, effects, and project types
+- **[[Difficulty & Balance|content-difficulty]]** -- Difficulty settings, presets, and scaling
+- **[[Common Modding Recipes|modding-recipes]]** -- Index of all guides plus quick recipes
 
-## Core Systems
+## Understanding the Game
 
-### Content Management
+Architecture overviews for when you need to go deeper:
 
-Learn how Xenonauts 2 handles assets and data:
+- **[[High Level Lifecycle|high-level-lifecycle]]** -- Main Menu, Strategy, Ground Combat flow
+- **[[Content Manager & Asset Loading|content-manager-usage]]** -- How assets are loaded and resolved
+- **[[Strategy Screen Systems|x2-101-strategy-screen-systems]]** -- Base management, research, manufacturing
+- **[[Ground Combat Systems|x2-101-ground-combat-screen-systems]]** -- Tactical combat mechanics
+- **[[ECS Components & Archetypes|x2-101-ecs-components-archetypes]]** -- Entity system structure
 
-- **[[content-manager-usage]]** - How assets are loaded
-- **[[content-manager-extending]]** - Adding custom content types
+## Code Modding
 
-### Artitas ECS Framework
+For C# modders who want to add custom systems, subscribe to events, or patch game methods:
 
-Xenonauts 2 uses a custom inhouse ECS framework named Artitas. Essential reading:
-
-- **[[Artitas ECS Introduction|Introduction]]** - Get started with Artitas
-- **[[Artitas ECS Core Concepts|Concepts]]** - Core ECS concepts
-- **[[Artitas ECS Design Patterns|Design-Patterns]]** - Best practices and patterns
-
-## Navigation
-
-Use the **sidebar** to navigate through all available topics. The content is organized into logical sections:
-
-- **Quickstart** - Tutorials and getting started guides
-- **Core Systems** - Game architecture and technical details  
-- **Artitas ECS** - Complete documentation for the ECS framework
+- **[[Working with the GameAPI|code-modding-gameapi]]** -- Calling the ~656 public game methods
+- **[[Working with Events|code-modding-events]]** -- Subscribing to Reports, Commands, and lifecycle events
 
 ## Reference
 
-API and event catalogs for code modders:
+API and type catalogs:
 
-- **[[GameAPI Reference|gameapi-reference]]** - All public game methods available to mods
-- **[[Event Reference|event-reference]]** - Events, reports, and commands you can subscribe to
+- **[[GameAPI Reference|gameapi-reference]]** -- All public game methods
+- **[[Event Reference|event-reference]]** -- Events, reports, and commands
+- **[[Component Reference|component-reference]]** -- All ECS component types
+- **[[Effects Reference|effect-reference]]** -- All entity effect types
+- **[[Prerequisites Reference|prerequisite-reference]]** -- All prerequisite types
+- **[[Selectors Reference|selector-reference]]** -- All entity selector types
+- **[[Technical Design|technical-design]]** -- Type serialization, difficulty system, save/load internals
+
+## Artitas ECS Framework
+
+Xenonauts 2 uses a custom in-house ECS framework named Artitas. Deep reference for code modders:
+
+- **[[Introduction]]** -- What ECS is and how Artitas works
+- **[[Concepts]]** -- World, Family, Matcher, Filter, Template, Archetype
+- **[[Design-Patterns]]** -- Reactive programming and event handling patterns
+- **[[Artitas FAQ|Artitas_FAQ]]** and **[[Common Mistakes|Common-Mistakes]]**
 
 ## Need Help?
 
 - Check the **[[Debugging|debugging]]** guide for troubleshooting
-- Check the **[[Artitas_FAQ]]** for common questions
-- Review **[[Common-Mistakes]]** to avoid pitfalls
-- Refer to **[[Technical Design]]** for deep technical details
+- Review **[[Common Mistakes|Common-Mistakes]]** to avoid pitfalls
+- Refer to **[[Technical Design|technical-design]]** for deep technical details
 
 Happy modding!

@@ -4,13 +4,17 @@ This page provides a technical deep-dive into the internal architecture of Xenon
 
 ## Screen Architecture
 
-_TODO_ -- Document how the game is structured around screens (Strategy, Ground Combat, Air Combat) and the transitions between them.
+The game is structured around distinct screens (Strategy, Ground Combat, Air Combat, Main Menu) managed by a `ScreenManager`. Each screen owns an ECS World containing its entities and systems. The ScreenManager handles transitions between screens, including data transfer (e.g., copying soldier entities from Strategy to Ground Combat and back).
+
+For a full walkthrough of the screen lifecycle, transitions, and data flow, see **[[High Level Lifecycle|high-level-lifecycle]]**.
 
 ## ECS Integration
 
 Xenonauts 2 uses the **[[Artitas ECS|Introduction]]** framework as its core runtime. For foundational ECS concepts (World, Entity, Component, System, Family), see **[[Concepts]]** and **[[Design-Patterns]]**.
 
-_TODO_ -- Document how the game maps screen-level logic onto the ECS: how Systems are registered per screen, how events flow, and how the World lifecycle ties into the screen lifecycle.
+Each screen creates its own ECS World and registers the systems relevant to that screen. When a screen transitions (e.g., Strategy to Ground Combat), the current World's relevant entities are serialized and transferred to the new screen's World via parameter objects (e.g., `StrategyToGCMissionStartParameters`). On mission completion, results flow back via `GCToStrategyMissionReturnParameters`, using archetype-based filtering to transfer only persistent components.
+
+For how to register mod systems into a screen's World, see **[[Working with Events|code-modding-events]]** and the **[[Code Mod Tutorial|xenonauts-2-tutorial-code]]**. For the ECS component and archetype overview, see **[[ECS Components & Archetypes|x2-101-ecs-components-archetypes]]**.
 
 ## Type Serialization and the `$t` / `$type` System
 
@@ -135,11 +139,15 @@ The full generated registry (`TypeKeyIndexRuntime_generated.cs`, ~2700 lines) co
 
 Assets and data flow through the Content Manager before reaching the ECS. For usage details see **[[Content Manager & Asset Loading|content-manager-usage]]**, and for extending it with custom content types see **[[Extending the Content Manager|content-manager-extending]]**.
 
-_TODO_ -- Document the end-to-end path from raw asset files to runtime entities, including manifest resolution, asset loading order, and caching.
+For the end-to-end asset loading workflow, see **[[Content Manager & Asset Loading|content-manager-usage]]**. For the template override and inheritance system, see **[[How Templates Work|templates-overview]]**.
 
 ## Component Reference
 
-_TODO_ -- This section will document individual ECS components and their purposes, enabling modders to compose new Archetypes from existing building blocks. This is a known community request.
+A complete auto-generated reference of all ECS component types is available at **[[Component Reference|component-reference]]**. Additional type references:
+
+- **[[Effects Reference|effect-reference]]** -- All `IEntityEffect` types
+- **[[Prerequisites Reference|prerequisite-reference]]** -- All `IPrerequisite` types
+- **[[Selectors Reference|selector-reference]]** -- All `ISelector` types
 
 For a high-level overview of how components and archetypes are structured, see **[[ECS Components & Archetypes|x2-101-ecs-components-archetypes]]**.
 
@@ -356,4 +364,10 @@ The `SaveGame` class stores version metadata:
 
 ## Prototype Components and Blueprints
 
-_TODO_ -- This section will document the `.prefab` prototype component system and the blueprint mechanism used to define entity templates. Understanding these is essential for modders who want to create new entity types or modify existing ones.
+The `Prototype` component on a template references a Unity `.prefab` file that provides the entity's visual representation (3D model, colliders, animations). When an entity is spawned from a template that includes a `Prototype` component, the game instantiates the referenced prefab and links it to the ECS entity.
+
+**Blueprints** are a related concept used primarily in Ground Combat for environmental objects (cover, doors, props, destructibles). Blueprint templates live under `template/groundcombat/blueprints/` and define both the ECS components and the prefab for a map object. Maps reference blueprints to place objects in the tactical scene.
+
+For modders:
+- **Reusing existing prefabs:** When creating new weapons or items, you can reference an existing prefab in the `Prototype` component (e.g., reuse the ballistic rifle model for a new weapon). This is the simplest approach and requires no Unity asset work.
+- **Custom prefabs:** Creating new 3D models requires building a Unity AssetBundle containing your prefab and placing it in your mod's `assetbundle/` directory. See [[Asset Structure|asset-structure]] for the directory layout.
