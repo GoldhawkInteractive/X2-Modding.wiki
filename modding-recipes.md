@@ -34,9 +34,7 @@ Weapons in Xenonauts 2 have two template files: one for **ground combat** (GC) b
 
 1. **Set up your mod folder** with a `manifest.json` (see [[Mod definition|mod-definition]]).
 
-2. **Copy an existing weapon as your starting point.** For example, copy the ballistic rifle's ground combat template:
-   - Source: `xenonauts/template/groundcombat/item/weapon/ballistic_rifle.json`
-   - Destination: `<your_mod>/template/groundcombat/item/weapon/plasma_carbine.json`
+2. **Create a ground combat template file** for your weapon at `<your_mod>/template/groundcombat/item/weapon/plasma_carbine.json`. Set its `Parent` to the appropriate master (see step 3) so you only need to specify the components that differ from the default. You can refer to an existing weapon (e.g. `xenonauts/template/groundcombat/item/weapon/ballistic_rifle.json`) to see which components are available.
 
 3. **Edit the ground combat template.** Key components to modify:
 
@@ -50,11 +48,7 @@ Weapons in Xenonauts 2 have two template files: one for **ground combat** (GC) b
    - `"$t":"ShortRangeBonus"` / `"$t":"LongRangeBonus"` -- range accuracy modifiers
    - `Parent` -- set to the appropriate master, e.g. `"GC-::-masters/item/weapon/weapon_primary.json"` for a primary weapon
 
-4. **Create the strategy template.** Copy from an existing weapon:
-   - Source: `xenonauts/template/strategy/item/weapon/ballistic_rifle.json`
-   - Destination: `<your_mod>/template/strategy/item/weapon/plasma_carbine.json`
-
-   Edit the `Name` component and ensure the internal `Name` field matches. Set the parent to the appropriate strategy master (e.g. `"ST-::-masters/items/weapon_primary.json"`).
+4. **Create the strategy template** at `<your_mod>/template/strategy/item/weapon/plasma_carbine.json`. Set its `Parent` to the appropriate strategy master (e.g. `"ST-::-masters/items/weapon_primary.json"`). You can refer to an existing weapon's strategy template (e.g. `xenonauts/template/strategy/item/weapon/ballistic_rifle.json`) to see the available components. Edit the `Name` component and ensure the internal `Name` field matches.
 
 5. **Add a weapon portrait** image at `<your_mod>/texture/groundcombat/ui/item/weapon/plasma_carbine.png` and reference it in the GC template's `Portrait` component.
 
@@ -139,11 +133,18 @@ Soldier base stats (Accuracy, Bravery, HitPoints, Reflexes, Strength, TimeUnits)
 
 **Steps:**
 
-1. **Copy the soldier master template** into your mod:
-   - Source: `xenonauts/template/strategy/masters/actor/combatant/human/xenonauts/soldier_master.json`
-   - Destination: `<your_mod>/template/strategy/masters/actor/combatant/human/xenonauts/soldier_master.json`
+1. **Create an override file** at `<your_mod>/template/strategy/masters/actor/combatant/human/xenonauts/soldier_master.json`. Set the `Parent` to the base game's version so you inherit all default components and only need to include the stats you want to change:
 
-2. **Edit the stat components.** Each stat follows this pattern:
+   ```json
+   "Parent": {
+     "$content": "xenonauts-:-ST-::-masters/actor/combatant/human/xenonauts/soldier_master.json",
+     "$t": "ar_Template"
+   }
+   ```
+
+   Refer to the original file at `xenonauts/template/strategy/masters/actor/combatant/human/xenonauts/soldier_master.json` to see all available stat components.
+
+2. **Include only the stat components you want to change.** Each stat follows this pattern:
 
    ```json
    { "_min": 35.0, "_val": 50.0, "_max": 65.0, "$t": "Accuracy" }
@@ -174,7 +175,7 @@ Soldier base stats (Accuracy, Bravery, HitPoints, Reflexes, Strength, TimeUnits)
 | NightVisionRange | `NightVisionRange` | Vision range in darkness |
 | Age | `Age` | Soldier age range for generation |
 
-**Important:** Because the override system replaces the entire file (see [[Mod definition -- Load Order|mod-definition#mod-load-order--compatibility]]), you must include **all** components from the original `soldier_master.json`, not just the ones you change. Copy the whole file and edit in place.
+**Tip:** By using `Parent` inheritance, you only need to include the components you're changing. All other components are inherited from the base game's `soldier_master.json`, keeping your mod resilient to game updates.
 
 **Alternative: Override just the generated profile**
 
@@ -463,7 +464,7 @@ For the full setup guide, see the **[[Code Mod Tutorial|xenonauts-2-tutorial-cod
 
 ## General Tips
 
-- **Always start by exploring the base game data.** The `xenonauts/` content pack in your game's `assets/` directory contains every template the game uses. Copy and study existing files before creating new ones.
+- **Always start by exploring the base game data.** The `xenonauts/` content pack in your game's `assets/` directory contains every template the game uses. Study existing files to understand which components are available before creating your own.
 - **Use the `Parent` field** to inherit from the original template. This is the preferred approach: set Parent to the base game's version and only include the components you want to change. This reduces the amount of data you need to specify and makes your mod resilient to game updates. When overriding a template at the same path as the base game, you **must** use the `xenonauts-:-` content pack prefix in the Parent reference (e.g., `"xenonauts-:-GC-::-item/weapon/ballistic_rifle.json"`) — otherwise the Parent resolves to your own mod file, creating a circular reference.
 - **The `$t` type keys** (e.g. `"114"` for fire mode definitions, `"4"` for template assets) are auto-generated abbreviations. See [[Technical Design|technical-design]] for the full explanation. You can also use the long-form `$type` with the full C# class name.
 - **Test incrementally.** Enable your mod, start a new campaign (or load a save), and verify each change before moving on to the next.
