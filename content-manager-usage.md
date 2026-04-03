@@ -245,7 +245,7 @@ The game maps the following shorthand screen codes to the `Xenonauts.GameScreens
 
 ### Recommended Format for Mods
 
-**Always use the screen-code format without a content pack prefix** (variant 1 from the table above):
+**For most references**, use the screen-code format without a content pack prefix (variant 1 from the table above):
 
 ```
 {ScreenCode}-::-{RelativePath}
@@ -266,6 +266,12 @@ This is the recommended format because:
 2. **Short and readable.** The two-letter screen codes (`ST`, `GC`, `MM`, `NL`) are far more compact than the full enum type string.
 
 3. **Matches the base game convention.** The vast majority of the base game’s own template files already use this format.
+
+> **Exception -- Parent references in template overrides:** When your mod overrides a base game template and uses `Parent` to inherit from the original, you **must** include the `xenonauts` content pack prefix. Without it, the game searches mods first (higher priority), so the Parent resolves to your mod’s own file — creating a circular self-reference. Use variant 3:
+> ```
+> xenonauts-:-{ScreenCode}-::-{RelativePath}
+> ```
+> For example: `"xenonauts-:-GC-::-item/weapon/ballistic_rifle.json"`. This only applies when the Parent path matches the file your mod is overriding. If the Parent points to a different template (like a master template your mod doesn’t override), the prefix is not needed.
 
 If you need to force a reference to resolve to a specific content pack (rare, but possible), you can include the content pack prefix: `my_mod-:-ST-::-path/to/asset.json`. This locks the reference to your mod’s content pack only.
 

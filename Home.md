@@ -23,6 +23,7 @@ Quick overviews of key game systems:
 This section is to be extended as new content guides come in:
 
 - [[Adding in new Projects (Research/Engineering)|content-adding_projects]]
+- [[Common Modding Recipes|modding-recipes]] -- Practical step-by-step guides for weapons, stats, balance, and more
 
 ## Core Systems
 

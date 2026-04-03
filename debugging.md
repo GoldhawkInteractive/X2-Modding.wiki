@@ -271,7 +271,7 @@ If you have access to the Unity project:
 
 - **Search for `[Mod]` in the log.** The `ModManager` and `Mod` classes prefix their log messages with `[Mod]`, making it easy to filter for mod-related events (enabling, disabling, Harmony patches, lifecycle errors).
 
-- **Use the content tutorial's folder structure.** If your mod's template files are not being picked up, compare your folder structure against the base game's `Assets/Assets/xenonauts/` directory. The relative path within your content pack must mirror the base game's structure for overrides to work.
+- **Use the content tutorial's folder structure.** If your mod's template files are not being picked up, compare your folder structure against the base game's `Assets/Assets/xenonauts/` directory. The relative path within your content pack must mirror the base game's structure for overrides to work. Remember that template files are internalized -- unzip `all_templates.zip` in the `xenonauts` folder to see the original directory structure.
 
 - **Test one change at a time.** When iterating on template changes, modify a single file, restart the game, and verify the change took effect before moving on.
 

@@ -1,6 +1,10 @@
 # Asset Structure
 
-**Asset Structure:** In Xenonauts-2, game assets are grouped first by **Content Pack** (the base pack is `xenonauts` for core game assets), then by **Asset Type** (with a **TypePrefix** and optional **TypePostfix** defined in code), and then by the game **Screen** context in which they’re used. For example, an asset will live in the following path: `xenonauts/<TypePrefix>/<Screen>/<TypePostfix>/*/<Name>.<Ext>`. Screen folders include **groundcombat**, **aircombat**, **strategy**, **mainmenu**, **loading**, **mapeditor**, or shared **common** for multi-screen assets. Below is an overview of all top-level asset-type directories (TypePrefixes) in the Xenonauts-2 `xenonauts` content pack, with an explanation of their use and subcategories:
+**Asset Structure:** In Xenonauts-2, game assets are grouped first by **Content Pack** (the base pack is `xenonauts` for core game assets), then by **Asset Type** (with a **TypePrefix** and optional **TypePostfix** defined in code), and then by the game **Screen** context in which they’re used. For example, an asset will live in the following path: `xenonauts/<TypePrefix>/<Screen>/<TypePostfix>/*/<Name>.<Ext>`. Screen folders include **groundcombat**, **aircombat**, **strategy**, **mainmenu**, **loading**, **mapeditor**, or shared **common** for multi-screen assets.
+
+> **Note:** Template files are **internalized** in the shipped game and are not available as loose files on disk. An `all_templates.zip` file ships with the game under `Assets/Assets/xenonauts/` — unzip it to browse and reference the base game’s template JSON files.
+
+Below is an overview of all top-level asset-type directories (TypePrefixes) in the Xenonauts-2 `xenonauts` content pack, with an explanation of their use and subcategories:
 
 ### Visual and Prefab Assets
 
@@ -103,15 +107,13 @@ The `xenonauts/data/` directory contains supporting data files in JSON (and some
   
   - **`localization/`** – Localization data. Within this, the **`locales/`** subfolder holds CSV files for each language’s strings. (e.g. `localization/locales/en.csv`, `fr.csv`, etc.). These CSVs (type `LocalizationTable`) contain all the translated text for the game’s UI and dialogues. Additionally, the root `localization/` folder may contain `master.xlsx` or other source files for translations (which are excluded from the game build).
   
-  - *(There may also be a `common/prerequisites` or `common/effects` in theory if some prerequisites were global, but in practice prerequisites/effects are under strategy, see below.)*
+  - **`prerequisites/`** – Shared prerequisites. These JSON files define globally-shared prerequisite conditions (as opposed to the strategy-specific prerequisites under `strategy/prerequisites/`).
 
 - **`strategy/`** – Data used by the Strategy layer (geoscape). Key subfolders:
   
   - **`soldier_info/`** – Contains data about soldiers and personnel, such as the **Backer soldiers list**. For example, `soldier_info/backers_list.json` holds the list of Kickstarter backer names and details used to generate soldiers. 
   
   - **`nationality_profile/`** – Definitions of nationalities for soldiers. Each JSON (type `NationalityProfile`) defines a nationality’s properties – including country name, demonym, flag icon reference, name lists, etc. These profiles are used when generating soldiers to assign them a nationality, with appropriate names and portraits.
-  
-  - **`portrait_codes/`** – Portrait code mappings. These JSON files map certain attributes to portrait sets or image identifiers. 
   
   - **`mission_definitions/`** – Definitions for mission types and scenarios. Each JSON here (type `MissionDefinition`) describes a mission setup on the strategic layer – e.g. UFO Crash Site, Terror Site, Base Defense, etc. It includes parameters like what map to use, what enemies spawn, win conditions, etc. These definitions feed into the game when those missions are triggered. (For example, there might be `crash_site.json`, `terror_site.json`, etc., each detailing that mission’s setup.)
   

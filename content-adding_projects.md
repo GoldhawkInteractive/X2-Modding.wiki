@@ -22,13 +22,15 @@ A project is defined in a JSON file under the game’s `.../strategy/projects/..
   
   ```json
   "Parent": {
-    "$content": "xenonauts-:-Xenonauts.GameScreens.Strategy-::-masters/projects/research/research_duration4.json",
+    "$content": "ST-::-masters/projects/research/research_duration4.json",
     "$type": "Common.Content.AssetReference`1[[Artitas.Template,...]]"
   },
   "Name": "my_new_research",
   ...
   ```
   
+  > **Note on `$type` vs `$t`:** The JSON snippets in this document use the full `$type` key (e.g. `"$type": "Xenonauts.Strategy.Data.Prerequisites.CashPrerequisite"`) for readability. The game's actual shipped data files use an abbreviated `$t` key with short-form type names (e.g. `"$t": "CashPq"` instead of the full qualified name). Both forms work at runtime. See the **Type Serialization** section in `technical-design.md` for the full mapping of `$t` abbreviations.
+
   In this case, it inherits from `research_duration4.json` which is a template setting a certain research **ProgressPoints** (e.g. a medium-length research). The base **research** template defines general properties like project type, default progress points, and meta flags. Engineering projects similarly often use `engineering_durationX.json` templates or the base `engineering.json`.
 
 - **Name and Description**: The `"Name"` field (inside the asset) is the internal identifier for the project. The display name shown to players is provided by a `Common.Components.NameComponent` in `_components`, usually with a string value. Similarly, the description text is given by a `Common.Components.DescriptionComponent`. For example, a project might include:
@@ -52,7 +54,7 @@ A project is defined in a JSON file under the game’s `.../strategy/projects/..
   
   ```json
   {
-    "Project": { "$content": "xenonauts-:-...-::-projects/research/building_alenium_generator.json" },
+    "Project": { "$content": "ST-::-projects/research/building_alenium_generator.json" },
     "Status": "Finished",
     "Variant": "Unlocks",
     "$type": "Xenonauts.Strategy.Data.Prerequisites.ProjectPrerequisite"
@@ -67,7 +69,7 @@ A project is defined in a JSON file under the game’s `.../strategy/projects/..
   {
     "Selector": { "Group": "Xenonauts.Strategy.Components.GeoBaseGroup", "$type": "Xenonauts.Strategy.Data.EntitySelectors.GroupEntitySelector" },
     "Quantity": 0,
-    "Item": { "$content": "xenonauts-:-...-::-item/corpse/corpse_biter.json" },
+    "Item": { "$content": "ST-::-item/corpse/corpse_biter.json" },
     "Consumes": false,
     "Variant": "Unlocks",
     "$type": "Xenonauts.Strategy.Data.Prerequisites.AggregateItemsPrerequisite"
@@ -81,7 +83,7 @@ A project is defined in a JSON file under the game’s `.../strategy/projects/..
   ```json
   {
     "Quantity": 20,
-    "Item": { "$content": "xenonauts-:-...-::-item/alenium.json" },
+    "Item": { "$content": "ST-::-item/alenium.json" },
     "Consumes": true,
     "SlotType": { "$content": "Stores", "$type": "Xenonauts.Common.Components.Item.MainBaseSlots" },
     "Variant": "Cost",
@@ -89,7 +91,7 @@ A project is defined in a JSON file under the game’s `.../strategy/projects/..
   },
   {
     "Quantity": 20,
-    "Item": { "$content": "xenonauts-:-...-::-item/alloys.json" },
+    "Item": { "$content": "ST-::-item/alloys.json" },
     "Consumes": true,
     "SlotType": { "$content": "Stores", "$type": "Xenonauts.Common.Components.Item.MainBaseSlots" },
     "Variant": "Cost",
@@ -172,7 +174,7 @@ To add a new research project in your mod:
    For example, if your project is a significant tech, you might do:
 
 ```json
-"Parent": { "$content": "xenonauts-:-...-::-masters/projects/research/research_duration6.json" },
+"Parent": { "$content": "ST-::-masters/projects/research/research_duration6.json" },
 "Name": "new_advanced_tech",
 ...
 ```
@@ -195,7 +197,7 @@ To add a new research project in your mod:
 "$type": "Xenonauts.Strategy.Components.PrerequisitesComponent",
 "$content": [
     {
-      "Project": { "$content": "xenonauts-:-...-::-projects/research/precursor_tech.json" },
+      "Project": { "$content": "ST-::-projects/research/precursor_tech.json" },
       "Status": "Finished",
       "Variant": "Unlocks",
       "$type": "Xenonauts.Strategy.Data.Prerequisites.ProjectPrerequisite"
@@ -203,7 +205,7 @@ To add a new research project in your mod:
     {
       "Selector": { "Group": "Xenonauts.Strategy.Components.GeoBaseGroup", "$type": "Xenonauts.Strategy.Data.EntitySelectors.GroupEntitySelector" },
       "Quantity": 0,
-      "Item": { "$content": "xenonauts-:-...-::-item/artifact/my_alien_artifact.json" },
+      "Item": { "$content": "ST-::-item/artifact/my_alien_artifact.json" },
       "Consumes": false,
       "Variant": "Unlocks",
       "$type": "Xenonauts.Strategy.Data.Prerequisites.AggregateItemsPrerequisite"
@@ -242,9 +244,9 @@ To add a new research project in your mod:
           "effects": [
             {
               "Quantity": 1,
-              "Item": { "$content": "xenonauts-:-...-::-item/weapon/my_new_gun.json" },
+              "Item": { "$content": "ST-::-item/weapon/my_new_gun.json" },
               "SlotType": { "$content": "Stores", "$type": "Xenonauts.Common.Components.Item.MainBaseSlots" },
-              "$type": "Xenonauts.Strategy.Data.AddItemEffect"
+              "$type": "Xenonauts.Strategy.Data.DeltaItemEffect"
             }
           ],
           "$type": "Xenonauts.Strategy.Data.ADelegateEffect"
@@ -287,7 +289,7 @@ To add a new research project in your mod:
 
 - Prerequisites: ProjectPrerequisite for `alien_alloys.json` (the basic alloys research), and an ItemsPrerequisite for one `wreckage_heavy_drone.json` in stores (Consumes false, since we just need to study the wreckage, not destroy it).
 
-- Effects: perhaps use an AddItemEffect to give 1 unit of a new armor (item definition we’ve added in the mod) as a prototype reward, and/or an AddItemToRequisitionEffect to unlock that armor for manufacture.
+- Effects: perhaps use an DeltaItemEffect to give 1 unit of a new armor (item definition we’ve added in the mod) as a prototype reward, and/or an AddItemToRequisitionEffect to unlock that armor for manufacture.
 
 - Keep meta as default (not repeatable, etc., since it’s a one-time research).
 
@@ -304,7 +306,7 @@ Adding an engineering (workshop) project follows a similar process with some dif
    Example:
    
    ```json
-   "Parent": { "$content": "xenonauts-:-...-::-masters/projects/engineering/engineering_duration2.json" },
+   "Parent": { "$content": "ST-::-masters/projects/engineering/engineering_duration2.json" },
    "Name": "build_new_weapon",
    ...
    ```
@@ -365,7 +367,7 @@ Adding an engineering (workshop) project follows a similar process with some dif
       "Arg1Selector": { "Target": null, "$type": "Xenonauts.Strategy.Data.EntitySelectors.MyGeoBaseSelector" },
       "Effect": {
         "Quantity": 1.0,
-        "Item": { "$content": "xenonauts-:-...-::-item/weapon/my_new_rifle.json" },
+        "Item": { "$content": "ST-::-item/weapon/my_new_rifle.json" },
         "IgnoreCost": true,
         "Delayed": false,
         "Randomize": false,

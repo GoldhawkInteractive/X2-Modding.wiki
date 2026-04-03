@@ -32,9 +32,17 @@ The first step is to set up a dedicated folder for your mod, with a manifest fil
 
 1. **Locate the Game’s `assets` Directory:** Find the `assets` folder in your Xenonauts 2 installation. This is where the base game content and mods reside. Inside, you’ll see a folder called `xenonauts` which contains the core game assets.
    
-   1. ***Use this folder to find out what assets exist!***
+   1. ***Use this folder to find out what assets exist!*** Note that template files are internalized -- unzip `all_templates.zip` inside the `xenonauts` folder to access them as browsable JSON files.
 
-2. **Locate the Game's local mod directory:** Find the `My Games/Xenonauts 2` folder in your `My Documents` (or Linux equivalent). This is where the game stores saves, settings, logs and local mods. Inside should be a folder called `Mods`, if not, create it.
+2. **Locate the Game's local mod directory:** Find the `My Games/Xenonauts 2` folder in your documents directory. This is where the game stores saves, settings, logs and local mods. Inside should be a folder called `Mods`, if not, create it. The platform-specific paths are:
+
+   | Platform | Profile folder |
+   |----------|---------------|
+   | Windows | `C:\Users\{User}\Documents\My Games\Xenonauts 2\` |
+   | macOS | `/Users/{User}/My Games/Xenonauts 2/` |
+   | Linux | `/home/{User}/My Games/Xenonauts 2/` |
+
+   See [Debugging Mods -- Log File Locations](debugging.md#log-file-locations) for additional details on these paths and fallback behavior.
    
    1. **Locate the Game's log folder:** The folder named `Logs` in the local data folder will hold the logs of the game, which you'll need to debug.
 
@@ -49,10 +57,10 @@ The first step is to set up a dedicated folder for your mod, with a manifest fil
    
    ```json
    {
-      "version": "0.0.4",
+      "version": "0.1.0",
       "asset": {
           "Name": "My First Xenonauts 2 Mod",
-          "UID": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx", // Use https://www.uuidgenerator.net/
+          "UID": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
           "Description": "A simple mod that tweaks some game values for demonstration.",
           "Author": "YourName",
           "Website": "",
@@ -63,13 +71,14 @@ The first step is to set up a dedicated folder for your mod, with a manifest fil
       "$type": "Common.Content.DataStructures.VersionedAsset"
    }
    ```
+
+   > **Note:** Generate a UUID for the `UID` field at [https://www.uuidgenerator.net/](https://www.uuidgenerator.net/), or leave it blank -- the game will generate one on first load.
    
    Let’s break down these fields:
    
    - **Name:** A human-readable name for your mod (appears in the mod list in-game).
    
-   - **UID:** A unique identifier string (UUID) for your mod. **Tip:** You can use an online UUID generator, or leave it blank and the game will generate one on first load. 
-     [https://www.uuidgenerator.net/](https://www.uuidgenerator.net/)
+   - **UID:** A unique identifier string (UUID) for your mod. You can generate one online or leave it blank (see note above).
    
    - **Description:** A brief description of what your mod does.
    
@@ -110,6 +119,101 @@ The first step is to set up a dedicated folder for your mod, with a manifest fil
 Following these conventions ensures the game can find and load your mod assets without issues.
 
 With the folder and manifest set up, we’re ready to add content to the mod!
+
+## Finding Base Game Templates
+
+Before you start overriding templates, you need to know where the originals live and what they contain. This section explains how to find and browse the base game's template files.
+
+### Where Base Game Content Lives on Disk
+
+The base game content is stored inside the game's **installation directory** under `Assets/Assets/xenonauts/`. This `xenonauts` folder is the base game's content pack. On a typical Steam installation:
+
+| Platform | Installation directory |
+|----------|----------------------|
+| Windows | `C:\Program Files (x86)\Steam\steamapps\common\Xenonauts 2\Assets\Assets\xenonauts\` |
+| macOS | `~/Library/Application Support/Steam/steamapps/common/Xenonauts 2/Assets/Assets/xenonauts/` |
+| Linux | `~/.steam/steam/steamapps/common/Xenonauts 2/Assets/Assets/xenonauts/` |
+
+> **Important -- Internalized Templates:** Template files are **internalized** in the shipped game and are not present as loose JSON files on disk. To access and browse the base game's templates, unzip the **`all_templates.zip`** file that ships alongside the content in `Assets/Assets/xenonauts/`. This will extract the full template directory tree so you can read and reference the original files.
+
+> **Note:** Your mods do **not** go in this directory. Mods are placed in the user profile folder under `Mods/`. See [Debugging Mods -- Log File Locations](debugging.md#log-file-locations) for the platform-specific profile paths.
+
+### Template Directory Layout
+
+Templates are the primary data files you will mod. Inside `xenonauts/template/` you will find three screen-level folders:
+
+| Folder | Screen | What it contains |
+|--------|--------|-----------------|
+| `template/groundcombat/` | Ground Combat | Weapons, ammo, armour, cover/environment blueprints, AI weights, actors used in tactical missions |
+| `template/strategy/` | Strategy / Geoscape | Research projects, items for inventory/manufacturing, base construction, aircraft, actors for soldier generation, Xenopedia entries, campaigns, timeline events |
+| `template/common/` | Shared | Difficulty settings, achievements, colour palettes, global variables, mission briefings, tooltips -- anything used across multiple screens |
+
+Within each screen folder, the templates are further organized by category. Key subdirectories include:
+
+- **`masters/`** -- Base prototype templates that other templates inherit from. You rarely override these directly but they are useful to read so you understand default values.
+- **`item/`** -- Weapons (`item/weapon/`), armour (`item/armour/`), ammo (`item/ammo/`), attachments, corpses.
+- **`actor/`** -- Unit definitions (soldiers, aliens, vehicles), organized by species and faction.
+- **`projects/`** (strategy) -- Research and engineering projects.
+- **`blueprints/`** (groundcombat) -- Environmental objects like cover, doors, props.
+
+For the full directory breakdown, see [Asset Structure -- Template Directory Structure](asset-structure.md#template-directory-structure-detailed).
+
+### How to Browse and Search Templates
+
+Every template is a **JSON file** that you can open with any text editor (Notepad++, VS Code, Sublime Text, etc.). To find a template you want to modify:
+
+1. **Browse the folders.** First unzip `Assets/Assets/xenonauts/all_templates.zip` if you haven't already, then navigate into the extracted `template/` directory and look through the relevant screen folder. File names are descriptive -- `ballistic_rifle.json`, `cover_full.json`, `laser_pistol.json`, etc.
+
+2. **Search by file name.** If you know part of the name, use your operating system's file search or a tool like VS Code's "Search in Files" (Ctrl+Shift+F) to search the `xenonauts/template/` directory.
+
+3. **Read the JSON.** Open a template file and look at its `_components` array to see what values are defined (damage, health, accuracy, stopping chance, etc.). Also look at the `Parent` field to understand what master template it inherits from.
+
+> **Tip:** The base game's template files use a **compressed format** for `$type` fields (e.g. `"$t": "ar_Template"` instead of the full type string). When writing your own mod templates, you can use either the short or long form. See [Content Manager -- Asset Reference Path Format](content-manager-usage.md#asset-reference-path-format-compressed-format) for details on the compressed path format (the `ST-::-`, `GC-::-` notation).
+
+### Mirroring Paths in Your Mod
+
+To override a base game template, you replicate the **same relative path** in your mod folder. The content pack name changes from `xenonauts` to your mod folder name, but everything after that stays the same.
+
+For example, to override:
+```
+xenonauts/template/groundcombat/item/weapon/ballistic_rifle.json
+```
+You create:
+```
+my_first_mod/template/groundcombat/item/weapon/ballistic_rifle.json
+```
+
+The ContentManager discovers both files and, because your mod is loaded after the base game, your version takes precedence for any values you override.
+
+### The Preferred Override Approach: Parent Inheritance
+
+The recommended way to override a template is to set a **Parent** reference pointing to the original base game template and then only include the components you want to change. This way:
+
+- You **only specify what's different** — all other components are inherited from the base game.
+- Your mod is **resilient to game updates**: if the developers add or tweak other components on the base template, your mod automatically picks up those changes.
+- Your mod files are **small and readable** — a reviewer can see exactly what you changed.
+
+When setting the Parent to the same file your mod overrides, you **must** include the `xenonauts` content pack prefix in the asset reference. This is because the game resolves asset references by searching mods first (they have higher priority than the base game). Without the prefix, the Parent would resolve to your own mod file — creating a circular reference.
+
+**Correct** (explicit content pack):
+```json
+"Parent": {
+  "$content": "xenonauts-:-GC-::-item/weapon/ballistic_rifle.json",
+  "$t": "ar_Template"
+}
+```
+
+**Incorrect** (will resolve to the mod's own file):
+```json
+"Parent": {
+  "$content": "GC-::-item/weapon/ballistic_rifle.json",
+  "$t": "ar_Template"
+}
+```
+
+> **When you don't need the prefix:** If your Parent points to a *different* template than the one you're overriding (e.g., a master template like `masters/item/weapon/weapon_primary.json` that your mod doesn't override), you can safely omit the content pack prefix. The prefix is only required when the Parent path matches your mod's own file path.
+
+---
 
 ## Step 2: Example Mod – Changing a Cover Value (Blueprint Template)
 
@@ -159,7 +263,7 @@ Follow these steps:
     "version": "0.1.0",
     "asset": {
       "Parent": {
-        "$content": "xenonauts-:-Xenonauts.GameScreens.GroundCombat-::-masters/blueprints/simple/cover/full/cover_full.json",
+        "$content": "xenonauts-:-GC-::-masters/blueprints/simple/cover/full/cover_full.json",
         "$type": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
       },
       "Name": "default",
@@ -177,7 +281,9 @@ Follow these steps:
    
    **What this does:**
    
-   - The **Parent** field tells the game that our mod template *inherits from* the original asset at the given path (the base *cover_full.json* in the `xenonauts` pack). This means we start with all the properties of the base full cover.
+   - The **Parent** field tells the game that our mod template *inherits from* the original base game template. The `$content` value uses the **compressed asset reference format**: `xenonauts-:-GC-::-` means "from the `xenonauts` content pack, Ground Combat screen", followed by the relative path to the template within the `template/groundcombat/` folder. This means we start with all the properties of the base full cover. See [Content Manager -- Asset Reference Path Format](content-manager-usage.md#asset-reference-path-format-compressed-format) for the full format specification, including the screen codes (`ST`, `GC`, `MM`, `NL`) and when to include a content pack prefix.
+   
+   > **Why `xenonauts-:-` is required here:** When your mod overrides a template at the same path as the base game, you **must** explicitly reference the `xenonauts` content pack in the Parent. Without it, the game resolves asset references by searching mods first (higher priority), which means the Parent would resolve to *your own mod file* — creating a circular reference. The `xenonauts-:-` prefix forces the lookup to the base game's version.
    
    - Under **_components**, we provide a new `StoppingChanceComponent` with the value `80.0`. This overrides the base cover’s stopping chance (60%) with our new value (80%). We only include the component we want to change; other components from the base (if any) remain unchanged by inheritance.
    
@@ -226,7 +332,7 @@ For our second example, let’s modify a weapon’s stats. This will show how to
     "version": "0.1.0",
     "asset": {
       "Parent": {
-        "$content": "xenonauts-:-Xenonauts.GameScreens.GroundCombat-::-item/weapon/ballistic_rifle.json",
+        "$content": "xenonauts-:-GC-::-item/weapon/ballistic_rifle.json",
         "$type": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
       },
       "Name": "ballistic_rifle",
@@ -234,7 +340,7 @@ For our second example, let’s modify a weapon’s stats. This will show how to
         {
           "_min": 0.0,
           "_val": 50.0,
-          "_max": 3.402823e+38,
+          "_max": 3.402823E+38,
           "$type": "Xenonauts.GroundCombat.Damage"
         }
       ],
@@ -246,7 +352,7 @@ For our second example, let’s modify a weapon’s stats. This will show how to
    
    **Explanation:**
    
-   - We set the Parent to the base **ballistic_rifle.json** in the xenonauts pack. This means we inherit all of the rifle’s properties (ammo type, firing modes, etc.) by default.
+   - We set the Parent to the base **ballistic_rifle.json** using the compressed reference format with the `xenonauts` content pack prefix (`xenonauts-:-GC-::-`). The `xenonauts-:-` prefix is critical here because our mod overrides a file at the same path — without it, the Parent would resolve to our own mod file instead of the base game’s original. By inheriting from the base, we get all of the rifle’s properties (ammo type, firing modes, etc.) by default.
    
    - We override the **Damage** component: in the base, it was ~34.0; here we’ve set `_val` to **50.0** (for example, to significantly boost damage). We include `_min` and `_max` as well to mirror the structure of a stat component. Essentially, we’re saying the rifle’s damage stat goes from 34 to 50. We leave other stats like accuracy and TU cost unchanged (they’re inherited).
    
@@ -262,25 +368,25 @@ For a final example, let’s modify the stats of a unit – specifically the **M
 
 1. **Understand MARS in Game Terms:** The MARS is a mechanical unit, essentially a mini-tank. In Xenonauts 2’s data, the MARS’s stats (like hit points) are defined in its **combatant template**. Because units exist both in Strategy (base management, soldier roster) and Ground Combat, there are templates for each. The MARS’s **Strategy template** defines its base stats (HP, reflexes, strength, etc. for the strategy layer, which carries into combat) and default equipment, while the **Ground Combat side** handles things like its armor and weapons.
    
-   We will focus on the Strategy combatant template for MARS’s core stats. The base game has this file under a path such as:  
-   `xenonauts/template/strategy/actor/combatant/mechanical/xenonauts/mars/default.json`.  
-   (Under species “mechanical”, faction “xenonauts”, role "mars", the file `default.json` contains the stats.)
+   We will focus on the Strategy combatant template for MARS’s core stats. The base game has this file at:  
+   `xenonauts/template/strategy/actor/combatant/mechanical/xenonauts/mars.json`.  
+   (Under species “mechanical”, faction “xenonauts”, the file `mars.json` contains the stats.)
    
    In the base data, the MARS has 100 HP (with min=max=100, meaning it always has exactly 100; otherwise it would randomize between the min and max). We’ll change it so it has more -- say 200 HP.
 
-2. **Create the Folder Path:** In your mod folder under `template/strategy/actor/combatant/mechanical/mars/`, create folders for the path leading to `default.json`. Specifically: `mechanical/xenonauts/` then place **`mars.json`** there.
+2. **Create the Folder Path:** In your mod folder under `template/strategy/actor/combatant/`, create folders for the path `mechanical/xenonauts/` then place **`mars.json`** there.
    
    Full path for the mod file:  
    `my_first_mod/template/strategy/actor/combatant/mechanical/xenonauts/mars.json`
 
-3. **Edit the MARS Template:** Open **default.json** (in `my_first_mod`’s strategy actor path) and add:
+3. **Edit the MARS Template:** Open **mars.json** (in `my_first_mod`’s strategy actor path) and add:
    
    ```json
    {
     "version": "0.1.0",
     "asset": {
       "Parent": {
-        "$content": "xenonauts-:-Xenonauts.GameScreens.Strategy-::-masters/actor/combatant/mechanical/xenonauts/mars/default.json",
+        "$content": "xenonauts-:-ST-::-actor/combatant/mechanical/xenonauts/mars.json",
         "$type": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
       },
       "Name": "mars",
@@ -300,7 +406,7 @@ For a final example, let’s modify the stats of a unit – specifically the **M
    
    **Explanation:**
    
-   - **Parent:** We reference the original MARS combatant template from the base game (species mechanical, faction xenonauts). By inheriting, we keep all default behavior and components of the MARS.
+   - **Parent:** We reference the original MARS combatant template (`mars.json`) using `xenonauts-:-ST-::-` (base game content pack, Strategy screen). The `xenonauts-:-` prefix ensures we inherit from the base game's version, not our own override. By inheriting, we keep all default behavior and components of the MARS.
    
    - We override the **HitPoints** component for the unit to be 200.
    
@@ -344,7 +450,7 @@ With all the files in place, it’s time to see your mod in action!
    
    - Check that your file paths and names exactly match the base content you intended to modify. A single folder name that’s off (even by a letter) will mean the game can’t match your file to the original to override it.
    
-   - Look at the game’s log file if available. It can contain messages about mod loading, including any errors in reading your files. Common issues are typos in JSON (missing commas or braces) or incorrect `$type` strings.
+   - Look at the game’s log file if available. It can contain messages about mod loading, including any errors in reading your files. Common issues are typos in JSON (missing commas or braces) or incorrect `$type` strings. See [Debugging Mods](debugging.md) for log file locations, how to enable logging in release builds, and common error patterns.
    
    - Remember that some changes might not apply retroactively to existing save data. For example, if an item’s stat is baked into a save, you might need a new mission or new item to see the effect. Starting a fresh game or mission is a surefire way to test.
 

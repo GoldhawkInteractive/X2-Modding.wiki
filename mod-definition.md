@@ -134,3 +134,76 @@ The manifest is represented by a `ContentPackManifest` object in the game code. 
 The game's ContentManager handles loading content packs in the correct order, with the base game (`xenonauts` pack) loaded first, followed by enabled mods. This system allows mods to override base content or add entirely new assets while maintaining compatibility and proper load order.
 
 Notably, mods can include **custom code** via compiled assemblies placed in the `assembly/common/` directory. These `.dll` files (and optional `.pdb` debug symbols) are loaded by the game's content system, allowing mods to execute custom logic using the provided modding API or frameworks like Harmony for runtime patching.
+
+## Mod Load Order & Compatibility
+
+Understanding how the game resolves assets across multiple mods is essential for creating compatible mods and diagnosing conflicts.
+
+### How Load Order Is Determined
+
+The game maintains an **ordered list of content packs** in the `AssetConfiguration`. The base game content pack (`xenonauts`) is always the **last** in the list and acts as the fallback. Mod content packs are added as "optional" content packs and appear **before** the core pack in the resolution order.
+
+The order of mods is determined by the order they appear in the `ModSettings.Mods` list, which corresponds to:
+
+1. **Discovery order** -- Mods are discovered by scanning the local mods directory (`My Games/Xenonauts 2/Mods/`) and the Steam Workshop folder. New mods are appended to the existing list as they are found.
+2. **Persistence** -- Once discovered, mod order is persisted in your settings. Mods that were already known keep their position; newly discovered mods are added at the end.
+
+There is **no automatic dependency-based sorting** of the content pack list. The `Dependencies` field in the manifest is used for **validation** (warning the user if a required mod is missing or has an incompatible version), but it does not automatically reorder mods. If mod B depends on mod A, you should ensure mod A appears before mod B in the mod list -- though in practice the resolution order (see below) means later mods override earlier ones, so a dependent mod loading after its dependency is the natural and correct arrangement.
+
+### Asset Resolution: First Match Wins
+
+When the game needs to load an asset (a template, texture, prefab, etc.), the `AssetDescriptorResolver` iterates through content packs in order:
+
+1. **Memory** (runtime cache) is checked first.
+2. **Optional content packs** (mods) are checked in list order, from first to last.
+3. **Core content pack** (`xenonauts`) is checked last as the fallback.
+
+For each content pack, the resolver checks the filesystem (and asset bundles) for the requested asset path. **The first match found is used** -- resolution stops immediately.
+
+This means that a mod **earlier** in the list takes priority over mods later in the list for the same asset path. The base game is always last, so any mod providing the same asset path will override the base game.
+
+**Example:** If both `mod_a` and `mod_b` provide `template/groundcombat/item/weapon/ballistic_rifle.json`, and `mod_a` appears before `mod_b` in the mod list, then `mod_a`'s version is loaded. The base game's version and `mod_b`'s version are never read.
+
+### Whole-File Replacement, Not Merging
+
+The override system operates on **whole files**. When your mod provides a file at the same path as the base game (or another mod), your entire file replaces the original -- there is no automatic JSON merging or field-level patching.
+
+This has important implications:
+
+- **You must include all fields** in your override file, not just the ones you want to change. If you copy only a subset of the original file's data, the missing fields will revert to whatever the parent template provides (or be absent entirely).
+- **The recommended workflow** is to copy the original file from `xenonauts/` into your mod at the same relative path, then modify the copy.
+- If two mods override the same file, only one mod's version will be used (whichever appears first in the content pack list). The other mod's changes are silently ignored.
+
+### The Dependencies Field
+
+The `Dependencies` array in your manifest serves as a **compatibility declaration**, not a load-order directive:
+
+```json
+"Dependencies": [
+    {
+        "UID": "12345678-1234-1234-1234-123456789abc",
+        "MinimumVersion": "1.0.0",
+        "MaximumVersion": "2.0.0"
+    }
+]
+```
+
+When the game loads your mod, it checks:
+- Whether each dependency UID corresponds to an installed and enabled mod.
+- Whether the installed version falls within the specified range.
+
+If a dependency is missing or has an incompatible version, the game warns the user. However, it does **not** prevent loading or automatically reorder mods.
+
+### Best Practices for Mod Compatibility
+
+1. **Override only what you need.** If you only want to change weapon damage, override just the specific weapon template file -- do not override unrelated files. This minimizes conflicts with other mods.
+
+2. **Use template inheritance.** Rather than copying and modifying a large master template, create a new template that inherits from the existing one via the `Parent` field. This way your template only specifies the components it changes, and inherits everything else from the parent. This approach is more resilient to base game updates.
+
+3. **Prefer adding new files to overriding existing ones.** When possible, add new templates (new weapons, new research projects) rather than modifying existing ones. New files at unique paths cannot conflict with other mods.
+
+4. **Document your overrides.** In your mod description, list which base game files you override. This helps users identify conflicts when running multiple mods.
+
+5. **Use the MinimumVersion / MaximumVersion fields.** Set these in your manifest to indicate which game versions your mod supports. This helps users avoid loading your mod with incompatible game versions.
+
+6. **Test with other popular mods.** If your mod overrides common files (e.g. soldier stats, weapon balance), test it alongside other mods to identify conflicts early.
