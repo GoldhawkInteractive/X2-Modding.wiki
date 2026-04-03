@@ -7,6 +7,7 @@
     * [[Debugging|debugging]]
   * **Content**
     * [[Adding in new Projects (Research/Engineering)|content-adding_projects]]
+    * [[Common Modding Recipes|modding-recipes]]
   * **Xenonauts 2 - 101**
     * [[High Level Lifecycle of Xenonauts 2|high-level-lifecycle]]
     * [[ECS Components & Archetypes|x2-101-ecs-components-archetypes]]
