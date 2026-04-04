@@ -6,12 +6,12 @@ Welcome to the modding guide for Xenonauts 2! This wiki covers everything you ne
 
 | I want to... | Start here |
 |---|---|
-| **Tweak game balance** (damage, HP, costs) | [[Data Mod Tutorial|xenonauts-2-tutorial-content]] then [[Difficulty & Balance|content-difficulty]] |
-| **Add new weapons, armor, or items** | [[Data Mod Tutorial|xenonauts-2-tutorial-content]] then [[Adding Weapons & Ammo|content-weapons]] |
-| **Add research or engineering projects** | [[Data Mod Tutorial|xenonauts-2-tutorial-content]] then [[Research & Engineering Projects|content-adding_projects]] |
-| **Modify soldier stats** | [[Data Mod Tutorial|xenonauts-2-tutorial-content]] then [[Modifying Soldiers & Stats|content-soldiers]] |
-| **Write C# code mods** | [[Code Mod Tutorial|xenonauts-2-tutorial-code]] then [[Working with the GameAPI|code-modding-gameapi]] |
-| **Understand how the game works** | [[High Level Lifecycle|high-level-lifecycle]] then [[ECS Components & Archetypes|x2-101-ecs-components-archetypes]] |
+| **Tweak game balance** (damage, HP, costs) | [[Data Mod Tutorial\|xenonauts-2-tutorial-content]] then [[Difficulty & Balance\|content-difficulty]] |
+| **Add new weapons, armor, or items** | [[Data Mod Tutorial\|xenonauts-2-tutorial-content]] then [[Adding Weapons & Ammo\|content-weapons]] |
+| **Add research or engineering projects** | [[Data Mod Tutorial\|xenonauts-2-tutorial-content]] then [[Research & Engineering Projects\|content-adding_projects]] |
+| **Modify soldier stats** | [[Data Mod Tutorial\|xenonauts-2-tutorial-content]] then [[Modifying Soldiers & Stats\|content-soldiers]] |
+| **Write C# code mods** | [[Code Mod Tutorial\|xenonauts-2-tutorial-code]] then [[Working with the GameAPI\|code-modding-gameapi]] |
+| **Understand how the game works** | [[High Level Lifecycle\|high-level-lifecycle]] then [[ECS Components & Archetypes\|x2-101-ecs-components-archetypes]] |
 
 ## Getting Started
 
