@@ -103,7 +103,7 @@ The example below is modeled after `Assets/xenonauts/data/strategy/mission_defin
 
 > **Path prefix convention for mods.** Write asset references in your mod files without any content-pack prefix. A bare path like `components/reinforcements_cleaner_finale.json` is correct. The engine resolves references by mod priority order, so prefixing bypasses that order.
 > 
-> **For `Parent` overrides, use `$next-:-`.** When your mod overrides a base-game file at the same path, the `Parent` field has to point at the version of this file that isn't your override, or the resolver hits a circular self-reference. Write `"$next-:-<path>"` to mean: skip your own pack and find this in the next-priority pack. The `NEXT = "$next"` sentinel lives in `Common/Code/Assets/ContentManager/Descriptors/AssetDescriptor.cs`; `AssetDescriptorResolver.cs` walks the active content packs and skips every pack up to and including the one that loaded the file. `$next` handles chained overrides correctly: each mod's `$next` lands on whichever pack comes next in priority, base game or otherwise. Hardcoding `xenonauts-:-` skips intermediate mods. See [[Asset Paths & Naming|asset-structure]] and [[Template Structure & Inheritance|templates-overview]].
+> **For `Parent` overrides, use `$next-:-`.** When your mod overrides a base-game file at the same path, the `Parent` field has to point at the version of this file that isn't your override, or the resolver hits a circular self-reference. Write `"$next-:-<path>"` to mean: skip your own pack and find this in the next-priority pack. The `NEXT = "$next"` sentinel lives in `Common/Code/Assets/ContentManager/Descriptors/AssetDescriptor.cs`; `AssetDescriptorResolver.cs` walks the active content packs and skips every pack up to and including the one that loaded the file. `$next` handles chained overrides: each mod's `$next` lands on whichever pack comes next in priority, base game or otherwise. Hardcoding `xenonauts-:-` skips intermediate mods. See [[Asset Paths & Naming|asset-structure]] and [[Template Structure & Inheritance|templates-overview]].
 
 ## 1.3 Trigger Prerequisites: The Four You'll Use Most
 
@@ -125,7 +125,7 @@ Fires once at `StartingRound`, then repeats every `Rounds`. If `IsModifiedByMiss
 
 ### StateComponentPq (entity-state condition)
 
-Fires when a target entity has a state component matching a value. Common use: spawn reinforcements when something gets destroyed (a spawner gateway, a generator, a UFO door). The prerequisite applies to a specific entity, so it normally needs an `ADelegatePq` wrapper that selects the target entity. Fields:
+Fires when a target entity has a state component matching a value. Common use: spawn reinforcements when something gets destroyed (a spawner gateway, a generator, a UFO door). The prerequisite applies to a specific entity, so it needs an `ADelegatePq` wrapper that selects the target entity. Fields:
 
 - `Target` (string): the fully-qualified C# type name of the `IStateComponent` to read (e.g. `"Xenonauts.GroundCombat.Components.DamageStateComponent"`)
 - `Value` (string): the expected state name (e.g. `"Destroyed"`, `"Damaged"`, `"Pristine"`)
@@ -169,7 +169,7 @@ Gates on a difficulty setting value. The prerequisite applies to the difficulty 
 - `Quantifier` (enum): `Only`, `OrEasier`, or `OrHarder`
 - `Variant` (string): `"Cost"` or `"Unlocks"`
 
-Wrapped form (the form that actually appears in shipped data):
+Wrapped form (the form that appears in shipped data):
 
 ```json
 {
@@ -265,7 +265,7 @@ Goal: make the existing `eliminate_vip^cleaner.json` mission send one additional
 template/strategy/mission_definitions/eliminate_vip/eliminate_vip^cleaner.json
 ```
 
-with a parent reference back to the base file and the additional SpawnRule appended. The `Parent` uses the `$next-:-` sentinel so this override participates correctly in load-order chains:
+with a parent reference back to the base file and the additional SpawnRule appended. The `Parent` uses the `$next-:-` sentinel so this override participates in load-order chains:
 
 ```json
 {
@@ -382,7 +382,7 @@ This requires the map to place an entity holding a `DamageStateComponent`, and t
 }
 ```
 
-The crew template should reference a different `spawnRegionTarget` (e.g. `GeneratorGuards`), a region the map author placed near the generator. `SpawnFXType: "Explosion"` plays the explosive entry FX, fitting a "doors fly open" beat. The `Group` value `"Xenonauts.GroundCombat.Components.GeneratorGroup"` is illustrative; replace with whichever group/tag the map's generator entity actually carries (see [[Selectors Reference|selector-reference]]).
+The crew template should reference a different `spawnRegionTarget` (e.g. `GeneratorGuards`), a region the map author placed near the generator. `SpawnFXType: "Explosion"` plays the explosive entry FX, fitting a "doors fly open" beat. The `Group` value `"Xenonauts.GroundCombat.Components.GeneratorGroup"` is illustrative; replace with whichever group/tag the map's generator entity carries (see [[Selectors Reference|selector-reference]]).
 
 ## 1.7 Recipe 3: Difficulty-Gated Reinforcement Wave
 
@@ -524,7 +524,7 @@ The equipment lives in the referenced `human^xenonaut^default^rifleman.json`. Th
 - **slot_belt**: grenades, medkits, tools (positional grid)
 - **slot_backpack**: **OBSOLETE** and unused - previously: additional ammo, deployables
 
-The slot structures themselves are in `template/groundcombat/masters/loadout/combatant/structure/slot_*.json`.
+The slot structures live in `template/groundcombat/masters/loadout/combatant/structure/slot_*.json`.
 
 ### Adding a new profile
 
@@ -601,7 +601,7 @@ InventoryTemplates parent one of three intermediate masters in `template/groundc
 - `humanoid_xenonaut.json` for player xenonaut soldiers
 - `mechanical_create.json` / `mechanical_xenonaut.json` for vehicles and drones
 
-Each intermediate master inherits the five slot structures (`slot_armor`, `slot_primary`, `slot_secondary`, `slot_belt`, `slot_backpack`) and adds an `InventoryTaxonomy` so the [[loadout profile|content-soldiers#loadout-profiles]] system knows the unit shape. The actual structure file (`structure/humanoid.json`) is the bare slot list and is rarely the right parent for a finished loadout.
+Each intermediate master inherits the five slot structures (`slot_armor`, `slot_primary`, `slot_secondary`, `slot_belt`, `slot_backpack`) and adds an `InventoryTaxonomy` so the [[loadout profile|content-soldiers#loadout-profiles]] system knows the unit shape. The structure file (`structure/humanoid.json`) is the bare slot list and is rarely the right parent for a finished loadout.
 
 ```json
 {
@@ -1006,7 +1006,7 @@ public Result CheckCrewBased(PhaseStepReport<GCPhases.TurnBeginObjectiveCheck, S
 }
 ```
 
-> **API caveats.** `TaxonomyComponent` and the `.Has(...)` method are illustrative; verify the actual taxonomy component name and accessor on your unit archetype via [[Component Reference|component-reference]]. `HoldsRegion` and `StayedUndetectedFor` are placeholders for project-specific helpers; in real code, build the area via `GroundCombatRegionSystem.GetRegionFootprint(...)` and test membership with `InsideRegionGCObjective.IsControlledByAndInArea`.
+> **API caveats.** `TaxonomyComponent` and the `.Has(...)` method are illustrative; verify the taxonomy component name and accessor on your unit archetype via [[Component Reference|component-reference]]. `HoldsRegion` and `StayedUndetectedFor` are placeholders for project-specific helpers; in real code, build the area via `GroundCombatRegionSystem.GetRegionFootprint(...)` and test membership with `InsideRegionGCObjective.IsControlledByAndInArea`.
 
 The pattern is the same: write one objective, branch its evaluation on the runtime crew composition. This avoids the data-mod path that doesn't exist and keeps the strategy layer ignorant of mission internals.
 
@@ -1058,7 +1058,7 @@ public class CrashSiteWithCivilianBonusObjectiveConfig : CrashSiteObjectiveConfi
 }
 ```
 
-> The bonus passes when 3+ civilians are conscious *at the moment of evaluation*, which is what `EntityStatusGCObjective` checks per phase event. If the bonus should require civilians to actually escape, layer in a region-membership check (`InsideRegionGCObjective` against the extraction region) or a custom `Objective` that listens to `MovementFinishedReport`.
+> The bonus passes when 3+ civilians are conscious *at the moment of evaluation*, which is what `EntityStatusGCObjective` checks per phase event. If the bonus should require civilians to escape, layer in a region-membership check (`InsideRegionGCObjective` against the extraction region) or a custom `Objective` that listens to `MovementFinishedReport`.
 
 **Step 2.** In your `IModLifecycle.OnWorldCreate(IModLifecycle.Section.Strategy, ...)` hook, replace the mission factory's `CrashSiteMissionDefinition.GenerateGCStateConfiguration()` (via Harmony patch) so it returns your config instead. See [[Code Mod Tutorial|xenonauts-2-tutorial-code]] for Harmony patch patterns.
 
