@@ -4,17 +4,19 @@ This guide covers the tools and techniques available for debugging Xenonauts 2 m
 
 ## Log File Locations
 
-Xenonauts 2 stores its profile data (saves, settings, logs, mods) in a platform-dependent **local folder** under the user's documents directory:
+Xenonauts 2 stores its profile data (saves, settings, logs, mods) under Unity's `Application.persistentDataPath` for the game. Because Unity manages this location, the path is fixed by the OS and is no longer affected by OneDrive/Dropbox redirection of the Documents folder.
 
 | Platform | Path |
 |----------|------|
-| Windows | `C:\Users\{User}\Documents\My Games\Xenonauts 2\` |
-| macOS | `/Users/{User}/My Games/Xenonauts 2/` |
-| Linux | `/home/{User}/My Games/Xenonauts 2/` |
+| Windows | `C:\Users\{User}\AppData\LocalLow\Goldhawk Interactive\Xenonauts 2\` |
+| macOS | `~/Library/Application Support/Goldhawk Interactive/Xenonauts 2/` |
+| Linux | `~/.config/unity3d/Goldhawk Interactive/Xenonauts 2/` |
 
-If the documents folder is not writable (e.g. redirected to OneDrive/Dropbox), the game falls back to Unity's `Application.persistentDataPath`.
+When running from the Unity Editor, the suffix `-Editor` is appended (e.g. `.../Xenonauts 2-Editor/`) so editor and standalone profiles never collide. The path can still be overridden via `-localGameFolder={path}` (alias `-gameSaveFolder={path}`) on the command line.
 
-Within this folder the relevant subdirectories are:
+> **Migration from earlier versions.** Profiles used to live under `Documents/My Games/Xenonauts 2/` (or, briefly, `[persistentDataPath]/My Games/Xenonauts 2/`). On first launch after upgrading, the game copies any unmigrated `Saves/`, `Logs/`, `Settings/`, `Recordings/`, `BugReports/`, and `Mods/` content from those legacy roots into the new path. Each successfully migrated source folder gets a `.migrated` marker so it is never revisited, and a `.migration` log is appended to the destination. Newer-wins: existing destination files are only overwritten if the source copy is more recent. See `Constants.Folders.Migration` for details.
+
+Within the profile folder the relevant subdirectories are:
 
 | Subdirectory | Contents |
 |--------------|----------|
@@ -23,10 +25,11 @@ Within this folder the relevant subdirectories are:
 | `Settings/` | User settings including mod configuration |
 | `Saves/` | Save game files |
 | `BugReports/` | Generated bug report bundles |
+| `Recordings/` | Gameplay recordings |
 
 The primary file to check is **`Logs/output.log`**. This is where all game logging ends up when file logging is active.
 
-In addition, Unity writes its own log file (`Player.log`) to the standard Unity persistent data path. On Windows this is typically `%APPDATA%/../LocalLow/Goldhawk Interactive/Xenonauts 2/Player.log`. This captures `Debug.Log` / `Debug.LogError` output from Unity itself and can be useful if the game crashes before log4net initializes.
+Unity's own `Player.log` is written by the engine (independent of log4net) and captures `Debug.Log` / `Debug.LogError` output -- useful if the game crashes before log4net initializes. On Windows and Linux it lives in the same root as the profile data above (since both use `Application.persistentDataPath`); on macOS Unity writes it to `~/Library/Logs/Goldhawk Interactive/Xenonauts 2/Player.log` instead.
 
 ## Logging System
 
@@ -287,9 +290,10 @@ If you have access to the Unity project:
 
 - `GameLogger.cs` -- logging configuration and runtime toggle (`ToggleThroughLogging`)
 - `log4net.xml` -- log4net XML configuration (located at `Assets/Configuration/log4net.xml` relative to install)
+- `Constants.cs` -- `Constants.Folders.Local/Save/Logs/ExternalMods/...` profile path helpers and `Constants.Folders.Migration` legacy-folder migration
 - `ModManager.cs` / `Mod.cs` -- mod discovery, loading, enabling, and Harmony patching
 - `ModSettings.cs` -- `DeveloperMode` flag
-- `XenonautsConstants.cs` -- `CheatMode`, `ShowDebugUI`, command-line arguments
+- `XenonautsConstants.cs` -- `CheatMode`, `ShowDebugUI`, command-line arguments (including `-localGameFolder` / `-gameSaveFolder`)
 - `CommonDebugSystem.cs` -- F8 logging toggle
 - `GCDebugSystem.cs` -- Ground Combat debug visualizations
 - `DebugCheatPanelFragment.cs` -- Ground Combat cheat panel (H key)
