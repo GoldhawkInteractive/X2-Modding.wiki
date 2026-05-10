@@ -14,6 +14,7 @@ For foundational knowledge, read the **[[Data Mod Tutorial|xenonauts-2-tutorial-
 | **[[Modifying Soldiers & Stats|content-soldiers]]** | Data mod | Change base stat ranges, generation profiles, and the actor hierarchy |
 | **[[Research & Engineering Projects|content-adding_projects]]** | Data mod | Add research and engineering projects with prerequisites and effects |
 | **[[Difficulty & Balance|content-difficulty]]** | Data mod | Tweak difficulty settings, presets, and balance values |
+| **[[Mission Scripting|content-missions]]** | Data + code mod | Add reinforcement waves, mission-context loadouts, and custom objectives (per mission/map/crew) |
 
 ---
 

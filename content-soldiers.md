@@ -33,16 +33,16 @@ Soldier base stats (Accuracy, Bravery, HitPoints, Reflexes, Strength, TimeUnits)
 
 ### Steps
 
-1. **Create an override file** at `<your_mod>/template/strategy/masters/actor/combatant/human/xenonauts/soldier_master.json`. Set the `Parent` to the base game's version so you inherit all default components:
+1. **Create an override file** at `<your_mod>/template/strategy/masters/actor/combatant/human/xenonauts/soldier_master.json`. Set the `Parent` to the next-priority pack's version so you inherit all default components without creating a circular self-reference:
 
    ```json
    "Parent": {
-     "$content": "xenonauts-:-ST-::-masters/actor/combatant/human/xenonauts/soldier_master.json",
+     "$content": "$next-:-ST-::-masters/actor/combatant/human/xenonauts/soldier_master.json",
      "$t": "ar_Template"
    }
    ```
 
-   > **Note the `xenonauts-:-` prefix:** Because your mod overrides the same file path, you must specify the content pack to avoid a circular reference. See [[How Templates Work -- Content Pack Prefix|templates-overview#content-pack-prefix]].
+   > **Note the `$next-:-` prefix.** Because your mod overrides the same file path, the `Parent` reference has to point at the version of this file that isn't your own. `$next-:-` resolves to the next pack down in load order, usually the base game. If another mod also overrides this file, your override parents that mod's version, and that mod parents the base game in turn. See [[Asset Paths & Naming|asset-structure]] and [[How Templates Work|templates-overview]].
 
 2. **Include only the stat components you want to change.** Each stat follows this pattern:
 
@@ -92,6 +92,77 @@ This template inherits from `soldier_master.json` and can add or override specif
 
 ---
 
+## Loadout Profiles
+
+Combatants do not store their full equipment list directly. They reference a **Loadout Profile**, a small strategy-layer entity that points at an `InventoryTemplate` (the JSON describing slot fills). The shipped profiles are in `template/strategy/loadout_profiles/`: `default`, `rifleman`, `sniper`, `heavy`, `grenadier`, `assault`, `sentry`, `shield`, `ares`, `mars`.
+
+### Profile Anatomy
+
+A loadout profile is built from these components:
+
+| Component | Role |
+|-----------|------|
+| `LoadoutProfileGroup` | Marks the entity as a loadout profile (set by the master template) |
+| `Name` | Profile display name |
+| `Portrait` | UI icon shown in the Armory |
+| `Active` | Whether the profile is selectable |
+| `Prerequisites` | Optional unlock gating (e.g., requires research) |
+| `InventoryTemplate` | Reference to the actual loadout JSON |
+
+A real profile (`rifleman.json`):
+
+```json
+{
+    "version": "0.1.0",
+    "asset": {
+        "Parent": {
+            "$content": "ST-::-masters/loadout_profiles/humanoid.json",
+            "$type": "Common.Content.AssetReference`1[[Artitas.Template,...]]"
+        },
+        "Name": "rifleman",
+        "_components": [
+            {
+                "$content": "ST-::-loadout/combatant/human^xenonaut^default^rifleman.json",
+                "$type": "InventoryTemplate",
+                "$valuetypekey": "ar_Template"
+            },
+            { "$content": "Rifleman", "$type": "Name" },
+            { "$content": "ST-::-loadout_profile/rifleman", "$type": "Portrait" }
+        ]
+    }
+}
+```
+
+### Slots
+
+Loadouts fill these standard humanoid slots (defined in `template/groundcombat/masters/loadout/combatant/structure/`):
+
+- `slot_armor`: body armor
+- `slot_primary`: main weapon (one item)
+- `slot_secondary`: sidearm (one item)
+- `slot_belt`: positional grid for grenades, medkits, tools
+- `slot_backpack`: additional ammo, deployables
+
+### Default Profile Assignment
+
+A soldier template references its default profile via `DefaultLoadoutProfileComponent`:
+
+```json
+{
+    "Target": "ST-::-loadout_profiles/rifleman.json",
+    "$type": "Xenonauts.Strategy.Components.ReferencedDefaultLoadoutProfileStrategy",
+    "$t": "DefaultLoadoutProfile"
+}
+```
+
+To change which profile newly-generated soldiers start with, override `soldier_master.json` and point `Target` at your profile.
+
+For dynamic selection (e.g. picking based on stats), see the **Code-Mod Override for Default Profile Selection** recipe in [[Mission Scripting|content-missions]]. That recipe walks the code-mod path through the `IDefaultLoadoutProfileStrategy` interface.
+
+> **For mission-context loadouts** (alien gear, reinforcement crew loadouts, civilians/VIPs), the profile system is bypassed. Those units use a direct `loadout` field on the spawn entry instead. See the **Mission Scripting** guide.
+
+---
+
 ## The Actor Hierarchy
 
 Understanding the full actor hierarchy helps when making deeper changes:
@@ -115,3 +186,5 @@ Profiles under `actor/combatant/<species>/<faction>/profiles/` define concrete g
 - [[How Templates Work|templates-overview]] -- Template structure, inheritance, and asset references
 - [[Component Reference|component-reference]] -- All available component types
 - [[Difficulty & Balance|content-difficulty]] -- Adjusting difficulty-scaled values
+- [[Mission Scripting|content-missions]] -- Per-combatant loadouts (aliens, reinforcement crews) and dynamic profile selection
+- [[Adding Weapons & Ammo|content-weapons]] -- Items referenced from loadout templates

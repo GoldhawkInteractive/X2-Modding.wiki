@@ -14,6 +14,7 @@
     * [[Modifying Soldiers & Stats|content-soldiers]]
     * [[Research & Engineering Projects|content-adding_projects]]
     * [[Difficulty & Balance|content-difficulty]]
+    * [[Mission Scripting|content-missions]]
   * **Understanding the Game**
     * [[High Level Lifecycle|high-level-lifecycle]]
     * [[Content Manager & Asset Loading|content-manager-usage]]
