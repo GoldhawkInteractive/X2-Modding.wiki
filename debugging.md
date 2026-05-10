@@ -237,6 +237,8 @@ When both `-cheatmode` and `-showDebugUI` are active, pressing **H** in Ground C
 - Triggering mission events
 - Breaking into the debugger (**F10**)
 
+For the full list of keyboard shortcuts and panel buttons, see **[[Debug Cheat Keys|debug-cheat-keys]]**.
+
 ## Attaching a Debugger
 
 If your mod includes compiled C# assemblies, you can attach a debugger to the running game.

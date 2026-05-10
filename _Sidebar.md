@@ -5,6 +5,7 @@
     * [[Code Mod Tutorial|xenonauts-2-tutorial-code]]
     * [[Mod Definition|mod-definition]]
     * [[Debugging|debugging]]
+    * [[Debug Cheat Keys|debug-cheat-keys]]
   * **How Templates Work**
     * [[Template Structure & Inheritance|templates-overview]]
     * [[The Type System ($t / $type)|technical-design#type-serialization-and-the-t--type-system]]
