@@ -230,6 +230,8 @@ The two delimiters are:
 - **`-::-`** separates the screen identifier from the relative asset path.
 - **`-:-`** separates an optional content pack name from the screen identifier.
 
+The content pack slot accepts either a literal pack name (`xenonauts`, `my_mod`) or the sentinel **`$next`**, which resolves to the next pack down in load order rather than to a fixed pack. See [Parent references in template overrides](#recommended-format-for-mods) below.
+
 ### Screen Codes
 
 The game maps the following shorthand screen codes to the `Xenonauts.GameScreens` enum:
@@ -267,13 +269,13 @@ This is the recommended format because:
 
 3. **Matches the base game convention.** The vast majority of the base game’s own template files already use this format.
 
-> **Exception -- Parent references in template overrides:** When your mod overrides a base game template and uses `Parent` to inherit from the original, you **must** include the `xenonauts` content pack prefix. Without it, the game searches mods first (higher priority), so the Parent resolves to your mod’s own file — creating a circular self-reference. Use variant 3:
+> **Exception -- Parent references in template overrides:** When your mod overrides a base game template and uses `Parent` to inherit from the original, prefix the reference with `$next`. Without a prefix the game searches mods first (higher priority), so the Parent resolves to your mod’s own file, a circular self-reference. The `$next` sentinel skips your own pack and resolves from the next one down in load order:
 > ```
-> xenonauts-:-{ScreenCode}-::-{RelativePath}
+> $next-:-{ScreenCode}-::-{RelativePath}
 > ```
-> For example: `"xenonauts-:-GC-::-item/weapon/ballistic_rifle.json"`. This only applies when the Parent path matches the file your mod is overriding. If the Parent points to a different template (like a master template your mod doesn’t override), the prefix is not needed.
+> For example: `"$next-:-GC-::-item/weapon/ballistic_rifle.json"`. Because `$next` is relative to the pack a file loaded from, it survives chained overrides: if another mod also overrides this path ahead of yours, your `$next` lands on that mod's version, and its `$next` lands on the base game. This applies only when the Parent path matches the file your mod is overriding; if the Parent points to a different template (like a master template your mod doesn’t override), no prefix is needed.
 
-If you need to force a reference to resolve to a specific content pack (rare, but possible), you can include the content pack prefix: `my_mod-:-ST-::-path/to/asset.json`. This locks the reference to your mod’s content pack only.
+If you need to force a reference to a *named* pack (rare, and note it skips any mod between you and that pack), use the pack name as the prefix: `xenonauts-:-ST-::-path/to/asset.json` for the base game, or `my_mod-:-ST-::-path/to/asset.json` to lock to your own. For Parent overrides prefer `$next-:-`, which adapts to load order instead of hardcoding one pack.
 
 ### How the Game Parses the Format
 
@@ -284,6 +286,8 @@ The parsing logic lives in `AssetDescriptor.ConstructFromCompressedFormat` (in `
 3. Resolves `screen`: if it matches a known screen code (`ST`, `GC`, `MM`, `NL`), it maps directly to the corresponding `GameScreens` enum value (or null for `NL`). If it contains a dot, it is parsed as a fully qualified `{EnumType}.{EnumValue}`.
 4. Constructs an `AssetDescriptor` with the resolved screen, relative path, and (if present) content pack constraint.
 5. At load time, the ContentManager resolves this descriptor against active content packs to find the actual file.
+
+The game resolves a `$next` content pack in two phases. During deserialization, `AssetReferenceProcessor` rewrites the `$next` sentinel into the concrete pack the current file loaded from. At resolve time, `AssetDescriptorResolver` walks the active packs and skips every pack up to and including that origin pack, then resolves the path in the packs below it. The sentinel constant (`NEXT = "$next"`) lives in `AssetDescriptor.cs`.
 
 ### Serialization: What Gets Written
 

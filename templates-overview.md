@@ -157,33 +157,52 @@ When a template references another asset (a parent template, a texture, a prefab
 
 ### Content Pack Prefix
 
-To reference a specific content pack, add a `-:-` prefix:
+A `-:-` prefix in front of the screen code pins a reference to a content pack instead of letting it resolve by priority:
 
 ```
 {ContentPack}-:-{ScreenCode}-::-{RelativePath}
 ```
 
-Example: `xenonauts-:-GC-::-item/weapon/ballistic_rifle.json`
+There are two prefixes you can use here, and they answer different questions.
 
-**When you need the prefix:** When your mod overrides a base game template and the `Parent` points to the same file path your mod overrides. Without the prefix, the Parent resolves to your own file (creating a circular reference), because mods have higher priority than the base game.
+#### `$next-:-` -- the next pack down (use this for Parent overrides)
+
+When your mod overrides a base game template and its `Parent` points at the same path your mod overrides, a plain reference resolves back to your own file, because mods sit ahead of the base game in load order. That is a circular reference: the template inherits from itself.
+
+Write `$next-:-` to mean "skip my own pack and resolve from the next one down":
 
 ```json
-// CORRECT -- explicit content pack, resolves to base game
+// CORRECT -- skips your override, lands on the next pack in load order
 "Parent": {
-  "$content": "xenonauts-:-GC-::-item/weapon/ballistic_rifle.json",
+  "$content": "$next-:-GC-::-item/weapon/ballistic_rifle.json",
   "$t": "ar_Template"
 }
 
-// INCORRECT -- resolves to your mod's own file (circular!)
+// WRONG -- resolves to your mod's own file (circular!)
 "Parent": {
   "$content": "GC-::-item/weapon/ballistic_rifle.json",
   "$t": "ar_Template"
 }
 ```
 
-If the Parent points to a different file (e.g., a master template your mod doesn't override), the prefix is not needed.
+`$next` is relative to whichever pack loaded the file, so it survives **chained overrides**. If another mod also overrides this path and loads ahead of yours, your `$next` lands on that mod's version; its own `$next` lands on the base game. Each link in the chain inherits from the one below it.
 
-For full details on the compressed format and its parsing, see [[Content Manager -- Asset Reference Path Format|content-manager-usage#asset-reference-path-format-compressed-format]].
+#### `xenonauts-:-` -- a specific pack by name (rarely what you want)
+
+Naming a pack pins the reference to that exact pack:
+
+```json
+"Parent": {
+  "$content": "xenonauts-:-GC-::-item/weapon/ballistic_rifle.json",
+  "$t": "ar_Template"
+}
+```
+
+This jumps to the base game and ignores any mod between you and it, so a `xenonauts-:-` Parent drops the changes of any other mod that overrides the same file. Reach for it only when you need one specific pack and not "the next one down." For Parent overrides, prefer `$next-:-`.
+
+If the Parent points at a different file, such as a master template your mod does not override, no prefix is needed; the plain `{ScreenCode}-::-` form resolves by priority.
+
+For the full compressed format and how `$next` is parsed and resolved, see [[Content Manager -- Asset Reference Path Format|content-manager-usage#asset-reference-path-format-compressed-format]].
 
 ## Finding Base Game Templates
 

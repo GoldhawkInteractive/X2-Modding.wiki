@@ -58,6 +58,14 @@ Below is an overview of all top-level asset-type directories (TypePrefixes) in t
 
 - **`assembly/`** – Contains compiled code libraries (if any) packaged with the content. This is primarily used for mod support – e.g. a mod content pack could include a `.dll` and its `.pdb` here to add game code. 
 
+## Referencing Assets Across Content Packs
+
+Mods are content packs layered over the base game in load order. When you write an asset reference inside a mod file, leave off any content pack prefix: a bare `{ScreenCode}-::-{RelativePath}` resolves against active packs by priority, so it finds your override, another mod's, or the base game without you naming one.
+
+The exception is a `Parent` reference that points at the same path your mod overrides. A bare reference there resolves back to your own file, since mods sit ahead of the base game, creating a circular reference. Prefix it with `$next-:-` to skip your own pack and inherit from the next one down in load order. Pinning a named pack (`xenonauts-:-`) also breaks the cycle but jumps past any mod between you and that pack, so prefer `$next`.
+
+Full rules for the compressed path format, the `$next` sentinel, and chained overrides live in [[Template Structure & Inheritance|templates-overview#content-pack-prefix]] and [[Content Manager -- Asset Reference Path Format|content-manager-usage#asset-reference-path-format-compressed-format]].
+
 ## Template Directory Structure (Detailed)
 
 Below are the first two levels of subdirectories under `template/` per screen, with their purpose:
