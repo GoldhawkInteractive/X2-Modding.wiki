@@ -55,7 +55,7 @@ Each difficulty setting template defines the **available values** for that setti
 
 1. **Create an override file using Parent inheritance.** For example, to modify enemy accuracy:
    - Destination: `<your_mod>/template/common/difficulty/setting/enemy_accuracy.json`
-   - Set Parent: `"xenonauts-:-NL-::-difficulty/setting/enemy_accuracy.json"`
+   - Set Parent: `"$next-:-NL-::-difficulty/setting/enemy_accuracy.json"`
 
 2. **Override the `DiffSettingConfig` component.** The `values` array contains the options available in the difficulty menu:
 
@@ -84,7 +84,7 @@ Difficulty presets map each setting to a concrete value. The built-in presets ar
 
 1. **Create an override file.** For example, to modify the Veteran preset:
    - Destination: `<your_mod>/template/common/difficulty/config/veteran.json`
-   - Set Parent: `"xenonauts-:-NL-::-difficulty/config/veteran.json"`
+   - Set Parent: `"$next-:-NL-::-difficulty/config/veteran.json"`
 
 2. **Edit the `DiffSettings` component.** This is an array of key-value pairs mapping each setting to its value for this preset:
 

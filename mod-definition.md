@@ -170,7 +170,7 @@ The override system operates on **whole files**. When your mod provides a file a
 
 This has important implications:
 
-- **Use Parent inheritance** to avoid fragile overrides. Rather than copying the entire original file, create a file at the same path in your mod, set its `Parent` field to point to the base game's version (using the `xenonauts-:-` content pack prefix), and only include the components you want to change. Everything else is inherited automatically. See the [Best Practices](#best-practices-for-mod-compatibility) section below and the [[Content Tutorial|xenonauts-2-tutorial-content]] for worked examples.
+- **Use Parent inheritance** to avoid fragile overrides. Rather than copying the entire original file, create a file at the same path in your mod, set its `Parent` field with the `$next-:-` prefix so it resolves to the next pack down in load order (the base game, or another mod overriding the same path), and only include the components you want to change. Everything else is inherited automatically. See the [Best Practices](#best-practices-for-mod-compatibility) section below and the [[Content Tutorial|xenonauts-2-tutorial-content]] for worked examples.
 - If you do **not** use a Parent reference, your file fully replaces the original -- you must then include all fields, as missing ones will be absent.
 - If two mods override the same file, only one mod's version will be used (whichever appears first in the content pack list). The other mod's changes are silently ignored.
 

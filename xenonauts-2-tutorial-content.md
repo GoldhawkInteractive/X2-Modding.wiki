@@ -193,17 +193,17 @@ The recommended way to override a template is to set a **Parent** reference poin
 - Your mod is **resilient to game updates**: if the developers add or tweak other components on the base template, your mod automatically picks up those changes.
 - Your mod files are **small and readable** — a reviewer can see exactly what you changed.
 
-When setting the Parent to the same file your mod overrides, you **must** include the `xenonauts` content pack prefix in the asset reference. This is because the game resolves asset references by searching mods first (they have higher priority than the base game). Without the prefix, the Parent would resolve to your own mod file — creating a circular reference.
+When setting the Parent to the same file your mod overrides, prefix the asset reference with `$next-:-`. The game resolves asset references by searching mods first (mods sit ahead of the base game in load order), so a bare reference loops back to your own mod file and creates a circular reference. The `$next` sentinel skips your own pack and resolves from the next pack down, which is the base game, or another mod that also overrides this path.
 
-**Correct** (explicit content pack):
+**Correct** (`$next` resolves to the next pack down in load order):
 ```json
 "Parent": {
-  "$content": "xenonauts-:-GC-::-item/weapon/ballistic_rifle.json",
+  "$content": "$next-:-GC-::-item/weapon/ballistic_rifle.json",
   "$t": "ar_Template"
 }
 ```
 
-**Incorrect** (will resolve to the mod's own file):
+**Incorrect** (resolves to the mod's own file, circular):
 ```json
 "Parent": {
   "$content": "GC-::-item/weapon/ballistic_rifle.json",
@@ -211,7 +211,9 @@ When setting the Parent to the same file your mod overrides, you **must** includ
 }
 ```
 
-> **When you don't need the prefix:** If your Parent points to a *different* template than the one you're overriding (e.g., a master template like `masters/item/weapon/weapon_primary.json` that your mod doesn't override), you can safely omit the content pack prefix. The prefix is only required when the Parent path matches your mod's own file path.
+> **Why `$next` over a hardcoded `xenonauts-:-`:** Pinning the base game by name (`xenonauts-:-GC-::-...`) also avoids the circular reference, but jumps past any mod between you and the base game and drops its changes. `$next-:-` adapts to load order: if another mod also overrides this path and loads ahead of yours, your `$next` lands on that mod's version, and its `$next` lands on the base game. Chained overrides compose.
+>
+> **When you don't need any prefix:** If your Parent points to a *different* template than the one you're overriding (e.g., a master template like `masters/item/weapon/weapon_primary.json` that your mod doesn't override), omit the content pack prefix. The prefix is only needed when the Parent path matches your mod's own file path.
 
 ---
 
@@ -263,7 +265,7 @@ Follow these steps:
     "version": "0.1.0",
     "asset": {
       "Parent": {
-        "$content": "xenonauts-:-GC-::-masters/blueprints/simple/cover/full/cover_full.json",
+        "$content": "$next-:-GC-::-masters/blueprints/simple/cover/full/cover_full.json",
         "$type": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
       },
       "Name": "default",
@@ -281,9 +283,9 @@ Follow these steps:
    
    **What this does:**
    
-   - The **Parent** field tells the game that our mod template *inherits from* the original base game template. The `$content` value uses the **compressed asset reference format**: `xenonauts-:-GC-::-` means "from the `xenonauts` content pack, Ground Combat screen", followed by the relative path to the template within the `template/groundcombat/` folder. This means we start with all the properties of the base full cover. See [Content Manager -- Asset Reference Path Format](content-manager-usage.md#asset-reference-path-format-compressed-format) for the full format specification, including the screen codes (`ST`, `GC`, `MM`, `NL`) and when to include a content pack prefix.
+   - The **Parent** field tells the game that our mod template *inherits from* the original base game template. The `$content` value uses the **compressed asset reference format**: `$next-:-GC-::-` means "from the next content pack down in load order, Ground Combat screen", followed by the relative path to the template within the `template/groundcombat/` folder. This means we start with all the properties of the base full cover. See [Content Manager -- Asset Reference Path Format](content-manager-usage.md#asset-reference-path-format-compressed-format) for the full format specification, including the screen codes (`ST`, `GC`, `MM`, `NL`) and when to include a content pack prefix.
    
-   > **Why `xenonauts-:-` is required here:** When your mod overrides a template at the same path as the base game, you **must** explicitly reference the `xenonauts` content pack in the Parent. Without it, the game resolves asset references by searching mods first (higher priority), which means the Parent would resolve to *your own mod file* — creating a circular reference. The `xenonauts-:-` prefix forces the lookup to the base game's version.
+   > **Why `$next-:-` is needed here:** When your mod overrides a template at the same path as the base game, the Parent reference needs the `$next-:-` prefix. The game resolves asset references by searching mods first (mods sit ahead of the base game in load order), so a bare reference resolves to *your own mod file* and creates a circular reference. The `$next` sentinel skips your own pack and resolves from the next pack down, which is the base game when no other mod overrides this path, or whichever mod loads next when one does.
    
    - Under **_components**, we provide a new `StoppingChanceComponent` with the value `80.0`. This overrides the base cover’s stopping chance (60%) with our new value (80%). We only include the component we want to change; other components from the base (if any) remain unchanged by inheritance.
    
@@ -332,7 +334,7 @@ For our second example, let’s modify a weapon’s stats. This will show how to
     "version": "0.1.0",
     "asset": {
       "Parent": {
-        "$content": "xenonauts-:-GC-::-item/weapon/ballistic_rifle.json",
+        "$content": "$next-:-GC-::-item/weapon/ballistic_rifle.json",
         "$type": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
       },
       "Name": "ballistic_rifle",
@@ -352,7 +354,7 @@ For our second example, let’s modify a weapon’s stats. This will show how to
    
    **Explanation:**
    
-   - We set the Parent to the base **ballistic_rifle.json** using the compressed reference format with the `xenonauts` content pack prefix (`xenonauts-:-GC-::-`). The `xenonauts-:-` prefix is critical here because our mod overrides a file at the same path — without it, the Parent would resolve to our own mod file instead of the base game’s original. By inheriting from the base, we get all of the rifle’s properties (ammo type, firing modes, etc.) by default.
+   - We set the Parent to the base **ballistic_rifle.json** using the compressed reference format with the `$next-:-` prefix (`$next-:-GC-::-`). The `$next-:-` prefix matters here because our mod overrides a file at the same path: a bare reference would resolve to our own mod file instead of the base game's original, looping back on itself. `$next` skips our pack and resolves from the next pack down. By inheriting from the base, we get all of the rifle's properties (ammo type, firing modes, etc.) by default.
    
    - We override the **Damage** component: in the base, it was ~34.0; here we’ve set `_val` to **50.0** (for example, to significantly boost damage). We include `_min` and `_max` as well to mirror the structure of a stat component. Essentially, we’re saying the rifle’s damage stat goes from 34 to 50. We leave other stats like accuracy and TU cost unchanged (they’re inherited).
    
@@ -386,7 +388,7 @@ For a final example, let’s modify the stats of a unit – specifically the **M
     "version": "0.1.0",
     "asset": {
       "Parent": {
-        "$content": "xenonauts-:-ST-::-actor/combatant/mechanical/xenonauts/mars.json",
+        "$content": "$next-:-ST-::-actor/combatant/mechanical/xenonauts/mars.json",
         "$type": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
       },
       "Name": "mars",
@@ -406,7 +408,7 @@ For a final example, let’s modify the stats of a unit – specifically the **M
    
    **Explanation:**
    
-   - **Parent:** We reference the original MARS combatant template (`mars.json`) using `xenonauts-:-ST-::-` (base game content pack, Strategy screen). The `xenonauts-:-` prefix ensures we inherit from the base game's version, not our own override. By inheriting, we keep all default behavior and components of the MARS.
+   - **Parent:** We reference the original MARS combatant template (`mars.json`) using `$next-:-ST-::-` (next pack down in load order, Strategy screen). The `$next-:-` prefix makes the Parent resolve to a pack below our own, so we inherit from the base game's version (or another mod's, if one also overrides this path) rather than our own override. By inheriting, we keep all default behavior and components of the MARS.
    
    - We override the **HitPoints** component for the unit to be 200.
    
