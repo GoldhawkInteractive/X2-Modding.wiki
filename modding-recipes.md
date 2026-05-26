@@ -68,7 +68,7 @@ public class MyCustomGCSystem : Artitas.System {
 
 ## General Tips
 
-- **Always start by exploring the base game data.** Unzip `all_templates.zip` and study existing files to understand which components are available.
+- **Always start by exploring the base game data.** Unzip `moddable_content.zip` and study existing files to understand which components are available.
 - **Use the `Parent` field** to inherit from the original template. This keeps your mod small, readable, and resilient to game updates. When overriding a file at the same path as the base game, prefix the Parent reference with `$next-:-` so it resolves to the next pack down in load order. See [[How Templates Work -- Content Pack Prefix|templates-overview#content-pack-prefix]].
 - **The `$t` type keys** (e.g. `"114"` for fire mode definitions, `"4"` for template assets) are auto-generated abbreviations. See [[Technical Design|technical-design]] for the full explanation. You can also use the long-form `$type` with the full C# class name.
 - **Test incrementally.** Enable your mod, start a new campaign (or load a save), and verify each change before moving on.

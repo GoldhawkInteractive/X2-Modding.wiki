@@ -209,7 +209,7 @@ For the full compressed format and how `$next` is parsed and resolved, see [[Con
 Template files are **internalized** in the shipped game. To browse them:
 
 1. Navigate to `Assets/Assets/xenonauts/` in your game installation directory
-2. Unzip **`all_templates.zip`** to extract the full template directory tree
+2. Unzip **`moddable_content.zip`** to extract the full template directory tree (along with the supporting `data/`, `parameters/`, and `text/` folders)
 3. Browse or search the extracted `template/` directory
 
 Use a text editor with JSON support (VS Code, Notepad++) to read the files and understand what components are available on each entity.

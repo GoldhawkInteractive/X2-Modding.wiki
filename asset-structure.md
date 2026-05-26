@@ -2,7 +2,7 @@
 
 **Asset Structure:** In Xenonauts-2, game assets are grouped first by **Content Pack** (the base pack is `xenonauts` for core game assets), then by **Asset Type** (with a **TypePrefix** and optional **TypePostfix** defined in code), and then by the game **Screen** context in which they’re used. For example, an asset will live in the following path: `xenonauts/<TypePrefix>/<Screen>/<TypePostfix>/*/<Name>.<Ext>`. Screen folders include **groundcombat**, **aircombat**, **strategy**, **mainmenu**, **loading**, **mapeditor**, or shared **common** for multi-screen assets.
 
-> **Note:** Template files are **internalized** in the shipped game and are not available as loose files on disk. An `all_templates.zip` file ships with the game under `Assets/Assets/xenonauts/` — unzip it to browse and reference the base game’s template JSON files.
+> **Note:** Template files (and other data-driven content) are **internalized** in the shipped game and are not available as loose files on disk. A `moddable_content.zip` file ships with the game under `Assets/Assets/xenonauts/` — unzip it to browse and reference the base game's `template/`, `data/`, `parameters/`, and `text/` JSON/CSV files.
 
 Below is an overview of all top-level asset-type directories (TypePrefixes) in the Xenonauts-2 `xenonauts` content pack, with an explanation of their use and subcategories:
 

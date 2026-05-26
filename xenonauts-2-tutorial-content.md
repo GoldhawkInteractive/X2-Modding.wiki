@@ -32,7 +32,7 @@ The first step is to set up a dedicated folder for your mod, with a manifest fil
 
 1. **Locate the Game’s `assets` Directory:** Find the `assets` folder in your Xenonauts 2 installation. This is where the base game content and mods reside. Inside, you’ll see a folder called `xenonauts` which contains the core game assets.
    
-   1. ***Use this folder to find out what assets exist!*** Note that template files are internalized -- unzip `all_templates.zip` inside the `xenonauts` folder to access them as browsable JSON files.
+   1. ***Use this folder to find out what assets exist!*** Note that template files and other moddable content are internalized -- unzip `moddable_content.zip` inside the `xenonauts` folder to access the templates, data tables, parameters, and localization files as browsable JSON/CSV.
 
 2. **Locate the Game's local mod directory:** Find the `My Games/Xenonauts 2` folder in your documents directory. This is where the game stores saves, settings, logs and local mods. Inside should be a folder called `Mods`, if not, create it. The platform-specific paths are:
 
@@ -134,7 +134,7 @@ The base game content is stored inside the game's **installation directory** und
 | macOS | `~/Library/Application Support/Steam/steamapps/common/Xenonauts 2/Assets/Assets/xenonauts/` |
 | Linux | `~/.steam/steam/steamapps/common/Xenonauts 2/Assets/Assets/xenonauts/` |
 
-> **Important -- Internalized Templates:** Template files are **internalized** in the shipped game and are not present as loose JSON files on disk. To access and browse the base game's templates, unzip the **`all_templates.zip`** file that ships alongside the content in `Assets/Assets/xenonauts/`. This will extract the full template directory tree so you can read and reference the original files.
+> **Important -- Internalized Templates:** Template files are **internalized** in the shipped game and are not present as loose JSON files on disk. To access and browse the base game's templates -- along with the supporting data tables, parameters, and localization files -- unzip the **`moddable_content.zip`** file that ships alongside the content in `Assets/Assets/xenonauts/`. This extracts `template/`, `data/`, `parameters/`, and `text/` so you can read and reference the original files.
 
 > **Note:** Your mods do **not** go in this directory. Mods are placed in the user profile folder under `Mods/`. See [Debugging Mods -- Log File Locations](debugging.md#log-file-locations) for the platform-specific profile paths.
 
@@ -162,7 +162,7 @@ For the full directory breakdown, see [Asset Structure -- Template Directory Str
 
 Every template is a **JSON file** that you can open with any text editor (Notepad++, VS Code, Sublime Text, etc.). To find a template you want to modify:
 
-1. **Browse the folders.** First unzip `Assets/Assets/xenonauts/all_templates.zip` if you haven't already, then navigate into the extracted `template/` directory and look through the relevant screen folder. File names are descriptive -- `ballistic_rifle.json`, `cover_full.json`, `laser_pistol.json`, etc.
+1. **Browse the folders.** First unzip `Assets/Assets/xenonauts/moddable_content.zip` if you haven't already, then navigate into the extracted `template/` directory and look through the relevant screen folder. File names are descriptive -- `ballistic_rifle.json`, `cover_full.json`, `laser_pistol.json`, etc.
 
 2. **Search by file name.** If you know part of the name, use your operating system's file search or a tool like VS Code's "Search in Files" (Ctrl+Shift+F) to search the `xenonauts/template/` directory.
 

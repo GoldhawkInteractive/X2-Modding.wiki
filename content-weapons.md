@@ -4,7 +4,7 @@ This guide covers how to add new weapons and ammo types to Xenonauts 2 via data 
 
 For foundational knowledge, read the **[[Data Mod Tutorial|xenonauts-2-tutorial-content]]** first. For how templates and inheritance work, see **[[How Templates Work|templates-overview]]**.
 
-> **Tip:** Template files are internalized in the shipped game -- unzip `all_templates.zip` in `Assets/Assets/xenonauts/` to access them. Use existing weapon templates as reference.
+> **Tip:** Template files are internalized in the shipped game -- unzip `moddable_content.zip` in `Assets/Assets/xenonauts/` to access them. Use existing weapon templates as reference.
 
 ---
 
