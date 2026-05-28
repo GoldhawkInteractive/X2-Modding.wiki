@@ -19,6 +19,7 @@
   * **Understanding the Game**
     * [[High Level Lifecycle|high-level-lifecycle]]
     * [[Content Manager & Asset Loading|content-manager-usage]]
+    * [[Content Packs & AssetBundle Loading|content-pack-loading]]
     * [[Extending the Content Manager|content-manager-extending]]
     * [[ECS Components & Archetypes|x2-101-ecs-components-archetypes]]
     * [[Strategy Screen Systems|x2-101-strategy-screen-systems]]
@@ -34,6 +35,7 @@
     * [[Effects Reference|effect-reference]]
     * [[Prerequisites Reference|prerequisite-reference]]
     * [[Selectors Reference|selector-reference]]
+  * [[Changelog]]
 
 * **Artitas ECS**
   

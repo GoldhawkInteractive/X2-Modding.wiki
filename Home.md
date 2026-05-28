@@ -47,6 +47,7 @@ Architecture overviews for when you need to go deeper:
 
 - **[[High Level Lifecycle|high-level-lifecycle]]** -- Main Menu, Strategy, Ground Combat flow
 - **[[Content Manager & Asset Loading|content-manager-usage]]** -- How assets are loaded and resolved
+- **[[Content Packs & AssetBundle Loading|content-pack-loading]]** -- Pack lifecycle, custom-named bundles, and migration off the old AssetBundle manifest
 - **[[Strategy Screen Systems|x2-101-strategy-screen-systems]]** -- Base management, research, manufacturing
 - **[[Ground Combat Systems|x2-101-ground-combat-screen-systems]]** -- Tactical combat mechanics
 - **[[ECS Components & Archetypes|x2-101-ecs-components-archetypes]]** -- Entity system structure
@@ -84,5 +85,6 @@ Xenonauts 2 uses a custom in-house ECS framework named Artitas. Deep reference f
 - Check the **[[Debugging|debugging]]** guide for troubleshooting
 - Review **[[Common Mistakes|Common-Mistakes]]** to avoid pitfalls
 - Refer to **[[Technical Design|technical-design]]** for deep technical details
+- See the **[[Changelog]]** for what changed in recent game versions
 
 Happy modding!

@@ -187,6 +187,8 @@ Launch with **`-showDebugUI`** to enable debug UI overlays. This sets `Xenonauts
 | `-debugAI` | Enables AI debug logging and visualization |
 | `-localGameFolder={path}` | Overrides the profile/save folder location |
 | `-gameSaveFolder={path}` | Alias for `-localGameFolder` |
+| `-startScreen={screen}` | Overrides the screen loaded on start. Value is a `GameScreens` name: `MainMenu`, `GroundCombat`, `Strategy`, or `Loading` (`Loading` requires a save game) |
+| `-parameters={ref}` | Loads a screen parameter file given in asset reference condensed format, e.g. `-parameters=GC-::-missions/my_mission`. Takes priority over the editor selector |
 
 To use these on Steam: right-click the game in your Steam library, go to Properties, and add the arguments to the Launch Options field.
 
