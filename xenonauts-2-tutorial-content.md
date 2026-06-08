@@ -34,13 +34,13 @@ The first step is to set up a dedicated folder for your mod, with a manifest fil
    
    1. ***Use this folder to find out what assets exist!*** Note that template files and other moddable content are internalized -- unzip `moddable_content.zip` inside the `xenonauts` folder to access the templates, data tables, parameters, and localization files as browsable JSON/CSV.
 
-2. **Locate the Game's local mod directory:** Find the `My Games/Xenonauts 2` folder in your documents directory. This is where the game stores saves, settings, logs and local mods. Inside should be a folder called `Mods`, if not, create it. The platform-specific paths are:
+2. **Locate the Game's local mod directory:** Find the `{User}\AppData\LocalLow\GoldhawkInteractive\Xenonauts 2\` folder in your documents directory (also accessible via the "Save Folder" button on the Main Menu screen). This is where the game stores saves, settings, logs and local mods. Inside should be a folder called `Mods`, if not, create it. The platform-specific paths are:
 
    | Platform | Profile folder |
    |----------|---------------|
-   | Windows | `C:\Users\{User}\Documents\My Games\Xenonauts 2\` |
-   | macOS | `/Users/{User}/My Games/Xenonauts 2/` |
-   | Linux | `/home/{User}/My Games/Xenonauts 2/` |
+   | Windows | `C:\Users\{User}\AppData\LocalLow\GoldhawkInteractive\Xenonauts 2\` |
+   | macOS | `/Users/{User}/My Games/Xenonauts 2/` _- outdated info!_ |
+   | Linux | `/home/{User}/My Games/Xenonauts 2/` _- outdated info!_ |
 
    See [Debugging Mods -- Log File Locations](debugging.md#log-file-locations) for additional details on these paths and fallback behavior.
    
