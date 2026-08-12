@@ -15,6 +15,7 @@ For foundational knowledge, read the **[[Data Mod Tutorial|xenonauts-2-tutorial-
 | **[[Research & Engineering Projects|content-adding_projects]]** | Data mod | Add research and engineering projects with prerequisites and effects |
 | **[[Difficulty & Balance|content-difficulty]]** | Data mod | Tweak difficulty settings, presets, and balance values |
 | **[[Mission Scripting|content-missions]]** | Data + code mod | Add reinforcement waves, mission-context loadouts, and custom objectives (per mission/map/crew) |
+| **[[JSON Patching & Mod Compatibility|content-json-patching]]** | Data mod | Edit existing data so several mods can change the same file without conflicts |
 
 ---
 
@@ -63,6 +64,29 @@ public class MyCustomGCSystem : Artitas.System {
 - **[[Event Reference|event-reference]]** -- All ground combat events
 - **[[Ground Combat Systems|x2-101-ground-combat-screen-systems]]** -- Overview of existing GC systems
 - **[[GameAPI Reference|gameapi-reference]]** -- Public API methods
+
+---
+
+## Quick Recipe: Two Mods Editing the Same File (JSON Patch)
+
+If your mod changes a few fields on an existing template -- a weapon's damage, a building's cost -- ship
+a **`.patch`** instead of a whole copy of the file, so it composes with other mods that touch the same
+file. Create a `.patch` file under `patches/`, mirroring the target file's path
+(`patches/template/groundcombat/item/weapon/ballistic_rifle.patch`):
+
+```json
+{
+  "$version": 1,
+  "target": "template/groundcombat/item/weapon/ballistic_rifle.json",
+  "operations": [
+    { "op": "replace", "path": "/asset/_components/<Damage>/_val", "value": 45.0 }
+  ]
+}
+```
+
+A second mod patching `<ReloadCost>` on the same file applies too -- both edits land, in any load order.
+Shipping whole files, only one would win. Full reference:
+**[[JSON Patching & Mod Compatibility|content-json-patching]]**.
 
 ---
 

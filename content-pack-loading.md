@@ -106,7 +106,7 @@ Practical consequences for your mod:
 
 - Your mod folder layout: a directory under the mods folder, with a pack-root `manifest.json` (the metadata file: `Name`, `UID`, `Author`, `Version`, `Description`, `Tags`, etc.; see [[Mod Definition|mod-definition]]) and a platform-specific bundle subdirectory.
 - The `$next` sentinel for content pack pinning still works. Writing `$next` as the content pack on an `AssetDescriptor` still means "resolve this against the next pack after mine, skipping me and everything earlier." See [[Content Manager & Asset Loading|content-manager-usage]] for the full `$next` semantics.
-- Content pack iteration order at resolve time: Mods first, then DLC, then Core. First match wins, which is how mod overrides work.
+- Content pack iteration order at resolve time: Mods first, then DLC, then Core. First match wins, which is how mod overrides work. (For field-level edits that **compose** across mods instead of one winning, see [[JSON Patching & Mod Compatibility|content-json-patching]].)
 - Steam Workshop discovery: unchanged. `ModManager.DiscoverModAssetReferences` still walks the local mods folder and the Workshop manifests the same way.
 - The asset-path convention (`<ContentPack>/<TypePrefix>/<Screen>/<TypePostfix>/<Name>.<Ext>`) documented in [[Asset Paths & Naming|asset-structure]].
 

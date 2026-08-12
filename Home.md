@@ -10,6 +10,7 @@ Welcome to the modding guide for Xenonauts 2! This wiki covers everything you ne
 | **Add new weapons, armor, or items** | [[Data Mod Tutorial\|xenonauts-2-tutorial-content]] then [[Adding Weapons & Ammo\|content-weapons]] |
 | **Add research or engineering projects** | [[Data Mod Tutorial\|xenonauts-2-tutorial-content]] then [[Research & Engineering Projects\|content-adding_projects]] |
 | **Modify soldier stats** | [[Data Mod Tutorial\|xenonauts-2-tutorial-content]] then [[Modifying Soldiers & Stats\|content-soldiers]] |
+| **Make mods that don't conflict with other mods** | [[JSON Patching & Mod Compatibility\|content-json-patching]] |
 | **Add reinforcements, mission loadouts, or objectives** | [[Data Mod Tutorial\|xenonauts-2-tutorial-content]] then [[Mission Scripting\|content-missions]] |
 | **Write C# code mods** | [[Code Mod Tutorial\|xenonauts-2-tutorial-code]] then [[Working with the GameAPI\|code-modding-gameapi]] |
 | **Understand how the game works** | [[High Level Lifecycle\|high-level-lifecycle]] then [[ECS Components & Archetypes\|x2-101-ecs-components-archetypes]] |
@@ -39,6 +40,7 @@ Step-by-step guides for common modding tasks:
 - **[[Research & Engineering Projects|content-adding_projects]]** -- Prerequisites, effects, and project types
 - **[[Difficulty & Balance|content-difficulty]]** -- Difficulty settings, presets, and scaling
 - **[[Mission Scripting|content-missions]]** -- Reinforcements, mission loadouts, and objectives (data + code mods)
+- **[[JSON Patching & Mod Compatibility|content-json-patching]]** -- Compose field-level edits so multiple mods can change the same file without clobbering each other
 - **[[Common Modding Recipes|modding-recipes]]** -- Index of all guides plus quick recipes
 
 ## Understanding the Game

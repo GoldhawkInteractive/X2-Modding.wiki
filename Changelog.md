@@ -4,6 +4,14 @@ Notable changes to the Xenonauts 2 modding documentation, keyed to the **Xenonau
 
 Entries are filed under the build version a documented change applies to: usually the current build, but a feature documented after the fact is filed under the version it shipped in. See `CLAUDE.md` in this repo for the maintenance rule.
 
+## 7.27 - JSON patching for content packs
+
+### Added
+- [[JSON Patching & Mod Compatibility|content-json-patching]]: new page documenting the `.patch` system -- how content packs apply field-level, composable edits (RFC 6902 `add`/`remove`/`replace`/`move`/`copy`/`test` plus the `merge`, `sequence`, and `conditional` extensions, with `exists`/`equals`/`pack`/`all`/`any`/`not` predicates) so multiple mods can change the same file without clobbering each other.
+
+### Changed
+- [[Mod Definition|mod-definition]] and [[Template Structure & Inheritance|templates-overview]]: corrected the "no field-level patching / no automatic JSON merging" statements to point at the new patch system for composable, cross-mod edits.
+
 ## 7.25 - Launch arguments: start screen & parameter file
 
 ### Added

@@ -11,6 +11,7 @@
     * [[The Type System ($t / $type)|technical-design#type-serialization-and-the-t--type-system]]
     * [[Asset Paths & Naming|asset-structure]]
   * **Data Modding Guides**
+    * [[JSON Patching & Mod Compatibility|content-json-patching]]
     * [[Adding Weapons & Ammo|content-weapons]]
     * [[Modifying Soldiers & Stats|content-soldiers]]
     * [[Research & Engineering Projects|content-adding_projects]]

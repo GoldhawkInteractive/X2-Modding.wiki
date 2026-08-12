@@ -166,13 +166,13 @@ This means that a mod **earlier** in the list takes priority over mods later in 
 
 ### Whole-File Replacement, Not Merging
 
-The override system operates on **whole files**. When your mod provides a file at the same path as the base game (or another mod), your entire file replaces the original -- there is no automatic JSON merging or field-level patching.
+The override system operates on **whole files**. When your mod provides a file at the same path as the base game (or another mod), your entire file replaces the original -- the resolver does no automatic JSON merging. For **field-level** changes that combine across mods -- the composable way to edit shared data -- the game provides a dedicated JSON patch system; see [[JSON Patching & Mod Compatibility|content-json-patching]].
 
 This has important implications:
 
 - **Use Parent inheritance** to avoid fragile overrides. Rather than copying the entire original file, create a file at the same path in your mod, set its `Parent` field with the `$next-:-` prefix so it resolves to the next pack down in load order (the base game, or another mod overriding the same path), and only include the components you want to change. Everything else is inherited automatically. See the [Best Practices](#best-practices-for-mod-compatibility) section below and the [[Content Tutorial|xenonauts-2-tutorial-content]] for worked examples.
 - If you do **not** use a Parent reference, your file fully replaces the original -- you must then include all fields, as missing ones will be absent.
-- If two mods override the same file, only one mod's version will be used (whichever appears first in the content pack list). The other mod's changes are silently ignored.
+- If two mods override the same file, only one mod's version will be used (whichever appears first in the content pack list). The other mod's changes are silently ignored. To let two mods edit the **same** file without conflict, both should use [[JSON Patching & Mod Compatibility|content-json-patching]] instead of shipping whole files.
 
 ### The Dependencies Field
 

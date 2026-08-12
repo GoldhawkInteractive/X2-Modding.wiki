@@ -223,9 +223,9 @@ Base game: xenonauts/template/groundcombat/item/weapon/ballistic_rifle.json
 Your mod:   my_mod/template/groundcombat/item/weapon/ballistic_rifle.json
 ```
 
-The game's ContentManager searches mods first (in mod list order), then falls back to the base game. **The first match wins** -- there is no automatic JSON merging.
+The game's ContentManager searches mods first (in mod list order), then falls back to the base game. **The first match wins** -- there is no automatic JSON merging of two files at the same path. (For field-level edits that *do* compose across mods, see [[JSON Patching & Mod Compatibility|content-json-patching]].)
 
-This is why **Parent inheritance** is the recommended approach: your override file inherits from the original and only specifies changed components, rather than replacing the entire file.
+This is why **Parent inheritance** is the recommended approach for overrides your mod alone owns: your override file inherits from the original and only specifies changed components, rather than replacing the entire file. When several mods need to change the **same** file, use [[JSON Patching|content-json-patching]] instead, so their edits compose rather than one silently winning.
 
 ## See Also
 
