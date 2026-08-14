@@ -80,7 +80,7 @@ top-level `patches/` folder instead:
   "$version": 1,
   "target": "template/groundcombat/item/weapon/ballistic_rifle.json",
   "operations": [
-    { "op": "replace", "path": "/asset/_components/<Damage>/_val", "value": 45.0 }
+    { "op": "replace", "path": "/_components/<Damage>/_val", "value": 45.0 }
   ]
 }
 ```
