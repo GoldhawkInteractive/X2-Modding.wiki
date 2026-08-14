@@ -71,12 +71,16 @@ edits) and a list of **operations**:
 `target: "template/groundcombat/item/weapon/*.json"` patches every weapon file.
 
 > **Where to put it.** A patch can technically live anywhere in your mod except under an `assetbundle/`
-> folder -- only the `target` field decides what gets patched. **As a best practice, keep your patches in
-> a top-level `patches/` folder and mirror the target file's path underneath it.** That keeps them out of
-> the way of your other assets, and organising them by the path of the `.json` they patch means each
-> patch is easy to find and its location tells you exactly what it edits. A patch targeting
+> folder -- only the `target` field decides what gets patched. **As a best practice, co-locate a
+> single-target patch with the file it edits: place it at the target's own path, with the extension
+> swapped to `.patch`.** A patch targeting
 > `template/groundcombat/item/weapon/ballistic_rifle.json` belongs at
-> `patches/template/groundcombat/item/weapon/ballistic_rifle.patch`.
+> `template/groundcombat/item/weapon/ballistic_rifle.patch`. The patch sits exactly where its change
+> lands, so browsing your mod's tree shows at a glance which assets it touches. Ship **only** the
+> `.patch` at that path -- do **not** also ship a copy of the `.json` itself, or you're back to the
+> whole-file override this system exists to avoid. A patch with **multiple targets** (an array, or a
+> glob matching several files) has no single home, so keep it in a top-level `patches/` folder under a
+> descriptive name.
 
 ## Operations
 
@@ -230,7 +234,7 @@ Two mods want to change the same rifle. One raises its **damage**, the other low
 Shipping whole files, they'd collide -- only one would load. As patches, they touch **different paths**,
 so both apply, in any load order.
 
-**Mod A** -- `patches/template/groundcombat/item/weapon/ballistic_rifle.patch`:
+**Mod A** -- `template/groundcombat/item/weapon/ballistic_rifle.patch`:
 
 ```json
 {
@@ -242,7 +246,7 @@ so both apply, in any load order.
 }
 ```
 
-**Mod B** -- `patches/template/groundcombat/item/weapon/ballistic_rifle.patch`:
+**Mod B** -- `template/groundcombat/item/weapon/ballistic_rifle.patch`:
 
 ```json
 {
@@ -288,8 +292,8 @@ exists to prevent.
 
 ## Testing your patch
 
-1. Put the `.patch` in your mod (under `patches/`, mirroring the target's path), enable the mod, and
-   **turn on Developer Mode** so errors surface.
+1. Put the `.patch` in your mod (at the target's path with a `.patch` extension, or under `patches/`
+   if it targets several assets), enable the mod, and **turn on Developer Mode** so errors surface.
 2. Start a new game (or load a save) and confirm the change in-game.
 3. If nothing changed, open `player.log` and search for `[JsonPatch]` -- a skipped op names the path it
    couldn't resolve. The usual culprits: a wrong-cased `<selector>`, a selector matching zero/many

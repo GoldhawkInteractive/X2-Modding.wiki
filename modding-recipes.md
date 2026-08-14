@@ -71,8 +71,9 @@ public class MyCustomGCSystem : Artitas.System {
 
 If your mod changes a few fields on an existing template -- a weapon's damage, a building's cost -- ship
 a **`.patch`** instead of a whole copy of the file, so it composes with other mods that touch the same
-file. Create a `.patch` file under `patches/`, mirroring the target file's path
-(`patches/template/groundcombat/item/weapon/ballistic_rifle.patch`):
+file. Create a `.patch` file at the target's own path with the extension swapped
+(`template/groundcombat/item/weapon/ballistic_rifle.patch`); a patch targeting several assets goes in a
+top-level `patches/` folder instead:
 
 ```json
 {
