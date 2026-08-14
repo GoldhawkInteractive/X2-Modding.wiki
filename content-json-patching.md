@@ -56,7 +56,7 @@ edits) and a list of **operations**:
   "$version": 1,
   "target": "template/groundcombat/item/weapon/ballistic_rifle.json",
   "operations": [
-    { "op": "replace", "path": "/asset/_components/<Damage>/_val", "value": 45.0 }
+    { "op": "replace", "path": "/_components/<Damage>/_val", "value": 45.0 }
   ]
 }
 ```
@@ -93,7 +93,7 @@ The target **must already exist**, and the whole node is replaced. Address the *
 change, or you'll drop its siblings.
 
 ```json
-{ "op": "replace", "path": "/asset/_components/<Damage>/_val", "value": 45.0 }
+{ "op": "replace", "path": "/_components/<Damage>/_val", "value": 45.0 }
 ```
 
 ### `add` -- create a value, or insert into an array
@@ -102,13 +102,13 @@ On an object, `add` creates the member (or upserts it if present). On an **array
 position: an index, `-` (append), or `+` (prepend). Here it appends a new component:
 
 ```json
-{ "op": "add", "path": "/asset/_components/-", "value": { "$content": 130.0, "$t": "SortOrder" } }
+{ "op": "add", "path": "/_components/-", "value": { "$content": 130.0, "$t": "SortOrder" } }
 ```
 
 ### `remove` -- delete a value
 
 ```json
-{ "op": "remove", "path": "/asset/_components/<SuppressionDamage>" }
+{ "op": "remove", "path": "/_components/<SuppressionDamage>" }
 ```
 
 ### `test` -- guard
@@ -118,7 +118,7 @@ it in a `sequence` to scope the guard to a block. Handy for "only patch if the b
 expect":
 
 ```json
-{ "op": "test", "path": "/asset/_components/<Damage>/_val", "value": 34.0 }
+{ "op": "test", "path": "/_components/<Damage>/_val", "value": 34.0 }
 ```
 
 ### `merge` -- change several fields, keep the rest
@@ -129,7 +129,7 @@ elements individually (use a `<selector>` in the `path` for that). `path` is req
 whole document).
 
 ```json
-{ "op": "merge", "path": "/asset/_components/<Damage>", "value": { "_val": 45.0, "_min": 5.0 } }
+{ "op": "merge", "path": "/_components/<Damage>", "value": { "_val": 45.0, "_min": 5.0 } }
 ```
 
 ### `sequence` -- a block of operations
@@ -140,7 +140,7 @@ node, so their paths are relative to it:
 ```json
 {
   "op": "sequence",
-  "path": "/asset/_components/<Damage>",
+  "path": "/_components/<Damage>",
   "value": [
     { "op": "replace", "path": "/_val", "value": 45.0 },
     { "op": "replace", "path": "/_min", "value": 5.0 }
@@ -158,8 +158,8 @@ predicate is **`pack`** -- react to whether another mod is installed (see
 {
   "op": "conditional",
   "when": { "pack": "author.other_mod" },
-  "pass": { "op": "replace", "path": "/asset/_components/<Damage>/_val", "value": 50.0 },
-  "fail": { "op": "replace", "path": "/asset/_components/<Damage>/_val", "value": 45.0 }
+  "pass": { "op": "replace", "path": "/_components/<Damage>/_val", "value": 50.0 },
+  "fail": { "op": "replace", "path": "/_components/<Damage>/_val", "value": 45.0 }
 }
 ```
 
@@ -169,17 +169,18 @@ predicate is **`pack`** -- react to whether another mod is installed (see
 are rarely needed for ordinary data edits.
 
 ```json
-{ "op": "copy", "from": "/asset/_components/<Damage>/_val", "path": "/asset/_components/<SuppressionDamage>/_val" }
-{ "op": "move", "from": "/asset/staging/value", "path": "/asset/final/value" }
+{ "op": "copy", "from": "/_components/<Damage>/_val", "path": "/_components/<SuppressionDamage>/_val" }
+{ "op": "move", "from": "/staging/value", "path": "/final/value" }
 ```
 
 ## Addressing data: paths and selectors
 
 Paths are [RFC 6901 JSON Pointers](https://datatracker.ietf.org/doc/html/rfc6901): a `/`-separated walk
-from the document root. The root of a template file is the whole file, so component paths start with
+from the root. The `{ "version": ..., "asset": ... }` envelope is unwrapped before a patch runs, so the
+root is the **asset content itself** -- component paths start with `/_components/...`, **not**
 `/asset/_components/...`. (Escapes: write `/` as `~1` and `~` as `~0`.)
 
-Array positions by **numeric index** (`/asset/_components/3`) are brittle -- they break the moment the
+Array positions by **numeric index** (`/_components/3`) are brittle -- they break the moment the
 base game reorders components. Instead, address array elements by **content**, wrapped in `<...>`:
 
 | Selector | Matches |
@@ -210,8 +211,8 @@ them. The `when` predicate takes:
 
 | Predicate | Form | True when |
 |---|---|---|
-| `exists` | `{ "exists": "/asset/_components/<Damage>" }` | the path is present |
-| `equals` | `{ "equals": { "path": "/asset/_components/<Damage>/_val", "value": 34.0 } }` | the value matches |
+| `exists` | `{ "exists": "/_components/<Damage>" }` | the path is present |
+| `equals` | `{ "equals": { "path": "/_components/<Damage>/_val", "value": 34.0 } }` | the value matches |
 | `pack` | `{ "pack": "author.other_mod" }` or `{ "pack": ["uidA", "uidB"] }` | any named pack is active |
 | `all` | `{ "all": [ … ] }` | all child predicates are true |
 | `any` | `{ "any": [ … ] }` | any child predicate is true |
@@ -219,8 +220,8 @@ them. The `when` predicate takes:
 
 ```json
 { "op": "conditional",
-  "when": { "all": [ { "exists": "/asset/_components/<Damage>" }, { "not": { "pack": "author.overhaul" } } ] },
-  "pass": { "op": "replace", "path": "/asset/_components/<Damage>/_val", "value": 45.0 } }
+  "when": { "all": [ { "exists": "/_components/<Damage>" }, { "not": { "pack": "author.overhaul" } } ] },
+  "pass": { "op": "replace", "path": "/_components/<Damage>/_val", "value": 45.0 } }
 ```
 
 ## Worked example: two mods, one file, no conflict
@@ -236,7 +237,7 @@ so both apply, in any load order.
   "$version": 1,
   "target": "template/groundcombat/item/weapon/ballistic_rifle.json",
   "operations": [
-    { "op": "replace", "path": "/asset/_components/<Damage>/_val", "value": 45.0 }
+    { "op": "replace", "path": "/_components/<Damage>/_val", "value": 45.0 }
   ]
 }
 ```
@@ -248,7 +249,7 @@ so both apply, in any load order.
   "$version": 1,
   "target": "template/groundcombat/item/weapon/ballistic_rifle.json",
   "operations": [
-    { "op": "replace", "path": "/asset/_components/<ReloadCost>/_val", "value": 20.0 }
+    { "op": "replace", "path": "/_components/<ReloadCost>/_val", "value": 20.0 }
   ]
 }
 ```
