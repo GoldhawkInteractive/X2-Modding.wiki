@@ -4,6 +4,11 @@ Notable changes to the Xenonauts 2 modding documentation, keyed to the **Xenonau
 
 Entries are filed under the build version a documented change applies to: usually the current build, but a feature documented after the fact is filed under the version it shipped in. See `CLAUDE.md` in this repo for the maintenance rule.
 
+## 8.0.0 - Flag-list patch composition
+
+### Changed
+- [[JSON Patching & Mod Compatibility|content-json-patching]]: documented that `add`/`remove`/`merge` treat a flag-set component's comma-joined `$content` (e.g. `SItemMeta`, `Biome`, `GCCombatantMeta`) as a **set** -- so mods can add or remove individual flags composably instead of overwriting the whole list with `replace`. `remove` on such a component takes a `value` naming the flag(s) to drop.
+
 ## 7.27 - JSON patching for content packs
 
 ### Added

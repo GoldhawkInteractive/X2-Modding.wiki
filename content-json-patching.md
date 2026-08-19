@@ -136,6 +136,94 @@ whole document).
 { "op": "merge", "path": "/_components/<Damage>", "value": { "_val": 45.0, "_min": 5.0 } }
 ```
 
+### Flag lists -- `add`/`remove`/`merge` on a `$content` set
+
+Some components store a **set of flags** as one comma-joined string in `$content` -- an item's `SItemMeta`
+(`"ExcludeFromArmory,Transferable,Sellable"`), a map's `Biome` (`"arid,temperate,tropical"`), a
+combatant's `GCCombatantMeta`, and so on. Because that set is a single string, a plain `replace` overwrites
+**all** of it -- so two mods each toggling one flag would clobber each other. To avoid that, `add`,
+`remove` and `merge` treat a flag `$content` as a **set** and compose.
+
+The examples below all edit one item-metadata component that starts as:
+
+```json
+{ "$content": "ExcludeFromArmory,Transferable", "$t": "SItemMeta" }
+```
+
+Flag **order is not significant** -- the game reads the string as a set, so `"A,B"` and `"B,A"` are
+equivalent; don't rely on a particular order coming out.
+
+**`add` -- union flags in.** `value` names one flag, or several comma-separated. Flags already present are
+ignored (no duplicates), so re-adding is safe.
+
+```json
+{ "op": "add", "path": "/_components/<SItemMeta>/$content", "value": "Sellable" }
+```
+`$content`: `"ExcludeFromArmory,Transferable"` → `"ExcludeFromArmory,Sellable,Transferable"`
+
+```json
+{ "op": "add", "path": "/_components/<SItemMeta>/$content", "value": "Sellable,Junk" }
+```
+`$content`: `"ExcludeFromArmory,Transferable"` → `"ExcludeFromArmory,Junk,Sellable,Transferable"`
+
+**`remove` -- subtract flags.** Unlike an ordinary `remove`, this takes a `value` naming the flag(s) to
+drop -- one, or several comma-separated. Removing a flag that isn't set is a harmless no-op.
+
+```json
+{ "op": "remove", "path": "/_components/<SItemMeta>/$content", "value": "Transferable" }
+```
+`$content`: `"ExcludeFromArmory,Transferable"` → `"ExcludeFromArmory"`
+
+```json
+{ "op": "remove", "path": "/_components/<SItemMeta>/$content", "value": "ExcludeFromArmory,Transferable" }
+```
+`$content`: `"ExcludeFromArmory,Transferable,Sellable"` → `"Sellable"`
+
+A `remove` with **no** `value` is the ordinary delete -- it drops the whole `$content` member (clearing
+every flag), not a single flag.
+
+**`merge` -- union (or clear) through the component.** A `merge` whose `value` sets `$content` to a string
+unions it in, exactly like `add` -- convenient when you're already merging other fields of the component in
+the same op. Setting `$content` to `null` **clears** the set.
+
+```json
+{ "op": "merge", "path": "/_components/<SItemMeta>", "value": { "$content": "Sellable,Junk" } }
+```
+`{ "$content": "ExcludeFromArmory,Transferable", "$t": "SItemMeta" }` → `{ "$content": "ExcludeFromArmory,Junk,Sellable,Transferable", "$t": "SItemMeta" }`
+
+```json
+{ "op": "merge", "path": "/_components/<SItemMeta>", "value": { "$content": null } }
+```
+`{ "$content": "ExcludeFromArmory,Transferable", "$t": "SItemMeta" }` → `{ "$t": "SItemMeta" }` *(no flags)*
+
+**`replace` -- set the whole list.** `replace` overwrites the **entire** set at once -- use it only when
+you mean "exactly these flags, nothing else." Like any scalar `replace` it does **not** compose; the
+highest-priority mod wins.
+
+```json
+{ "op": "replace", "path": "/_components/<SItemMeta>/$content", "value": "Sellable,Junk" }
+```
+`$content`: `"ExcludeFromArmory,Transferable"` → `"Sellable,Junk"`
+
+**How they stack.** Two mods each `add`-ing a *different* flag to the same component both apply, in any
+load order -- the composable win:
+
+```json
+// Mod A's patch
+{ "op": "add", "path": "/_components/<SItemMeta>/$content", "value": "Sellable" }
+// Mod B's patch
+{ "op": "add", "path": "/_components/<SItemMeta>/$content", "value": "Junk" }
+```
+`$content`: `"ExcludeFromArmory,Transferable"` → `"ExcludeFromArmory,Junk,Sellable,Transferable"` *(both mods' flags, either load order)*
+
+An `add` and a `remove` of the **same** flag follow load order, like any conflicting edit -- the last mod
+to touch that flag wins.
+
+> **Flag names are exact, not free text** -- they must be names the component accepts (the same ones in
+> the base-game file); an unknown name fails to load. One wrinkle: a few flags are *combinations* of
+> others. Removing a sub-flag's name does **not** clear its bit while the combined flag is still present
+> -- edit the combined name instead.
+
 ### `sequence` -- a block of operations
 
 Runs a nested list of ops (read from `value`). An optional `path` **re-roots** the children at that
