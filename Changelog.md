@@ -4,17 +4,13 @@ Notable changes to the Xenonauts 2 modding documentation, keyed to the **Xenonau
 
 Entries are filed under the build version a documented change applies to: usually the current build, but a feature documented after the fact is filed under the version it shipped in. See `CLAUDE.md` in this repo for the maintenance rule.
 
-## 8.0.0 - Flag-list patch composition
-
-### Changed
-- [[JSON Patching & Mod Compatibility|content-json-patching]]: documented that `add`/`remove`/`merge` treat a flag-set component's comma-joined `$content` (e.g. `SItemMeta`, `Biome`, `GCCombatantMeta`) as a **set** -- so mods can add or remove individual flags composably instead of overwriting the whole list with `replace`. `remove` on such a component takes a `value` naming the flag(s) to drop.
-
 ## 7.27 - JSON patching for content packs
 
 ### Added
 - [[JSON Patching & Mod Compatibility|content-json-patching]]: new page documenting the `.patch` system -- how content packs apply field-level, composable edits (RFC 6902 `add`/`remove`/`replace`/`move`/`copy`/`test` plus the `merge`, `sequence`, and `conditional` extensions, with `exists`/`equals`/`pack`/`all`/`any`/`not` predicates) so multiple mods can change the same file without clobbering each other.
 
 ### Changed
+- [[JSON Patching & Mod Compatibility|content-json-patching]]: documented that `add`/`remove`/`merge` treat a flag-set component's comma-joined `$content` (e.g. `SItemMeta`, `Biome`, `GCCombatantMeta`) as a **set** -- so mods can add or remove individual flags composably instead of overwriting the whole list with `replace`. `remove` on such a component takes a `value` naming the flag(s) to drop.
 - [[Mod Definition|mod-definition]] and [[Template Structure & Inheritance|templates-overview]]: corrected the "no field-level patching / no automatic JSON merging" statements to point at the new patch system for composable, cross-mod edits.
 
 ## 7.25 - Launch arguments: start screen & parameter file
