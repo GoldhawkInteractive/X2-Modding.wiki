@@ -18,12 +18,12 @@ Use the technique that matches what you're doing:
 |---|---|---|
 | **Editing existing data** that other mods might also touch | a **`.patch`** file | Patches from all mods compose -- nobody clobbers anybody |
 | Adding **brand-new** content (a new weapon, project, mission) | a **new file** | There's nothing to conflict with; ship it normally |
-| Overriding a template **only your mod** touches | a `$next-:-` **Parent** override | Simple and readable; see [[Template Structure & Inheritance|templates-overview]] |
+| Replacing or restructuring a **whole template** | a `$next-:-` **Parent** override | Readable, and it **composes** -- a `$next-:-` override chains through the load order, so it coexists with other mods' patches and `$next-:-` overrides. See [[Template Structure & Inheritance|templates-overview]] |
 
 > **The rule of thumb:** if you are *changing values on something the base game (or another mod) already
 > defines*, and it's the kind of thing other mods commonly tweak (weapon damage, building costs, soldier
-> stats, research times), **patch it**. Shipping a whole copy of that file is what makes mods
-> incompatible.
+> stats, research times), **patch it**. Shipping a *plain* whole-file copy -- one without `$next-:-` --
+> is what makes mods incompatible.
 
 ## Why same-path overrides collide
 
@@ -43,8 +43,9 @@ the other is never loaded, even if the two mods changed completely different fie
   drops other mods' changes to that file.
 
 A **`.patch`** sidesteps the whole problem: a patch does **not** put a file at the target path, so it
-never competes in first-match resolution. All active mods' patches to a file are applied to the one
-loaded copy, in load order. That is why patching is the compatibility-first choice.
+never competes in first-match resolution. Instead, every active mod's patches for a path are applied
+to **every template that loads at that path** -- including a `$next-:-` override another mod stacked
+there -- in load order. That is why patching is the compatibility-first choice.
 
 ## The `.patch` file
 
@@ -290,7 +291,9 @@ that element, `<SellPrice>+` **before** it; a lone `-`/`+` appends/prepends to t
 ## How patches stack
 
 Patches apply after the file is parsed but before it becomes a C# object, in **load order** (base game
-first, the highest-priority mod last). So when several mods patch the same file:
+first, the highest-priority mod last). A patch is keyed to the **target path**, not to a single file,
+so it applies to every template that loads at that path -- it is not bound to whichever copy won
+first-match resolution. So when several mods patch the same file:
 
 - Edits to **different** fields all land -- this is what makes mods compatible.
 - Edits to the **same** field follow load order, and the highest-priority mod wins -- exactly like a
@@ -352,17 +355,23 @@ exists to prevent.
 
 ## Gotchas & troubleshooting
 
-- **A mis-addressed operation is silently skipped.** By default the engine is best-effort: a bad path, a
+- **A mis-addressed operation is silently skipped.** The engine is best-effort: a bad path, a
   wrong-cased or non-unique `<selector>`, or a `replace` on a missing member logs a warning and
   **skips** -- the file loads unpatched and nothing tells you in-game. This is the single most common
-  reason "my patch does nothing." **While authoring, turn on Developer Mode** (in the game's settings):
-  it makes patch errors **fail loudly** instead of skipping. Either way, the `player.log` records
-  `[JsonPatch]` / `[ContentPackState]` warnings -- read it. (Log locations: [[Debugging|debugging]].)
-- **Patches apply to the file that won resolution, not necessarily the base game.** If another mod
-  **whole-file-overrides** your target, your patch runs against *that* mod's file -- and if it lists
-  fewer components (a `xenonauts-:-` override often does), your `<selector>` may find nothing and skip.
-  The robust arrangement is for **every** mod touching a file to patch it and for **none** to ship a
-  whole copy.
+  reason "my patch does nothing." There is **no in-game "fail loud" toggle** for patch errors, so the
+  reliable signal is `player.log`, which records `[JsonPatch]` / `[ContentPackState]` warnings naming
+  the path an op couldn't resolve -- read it. (Log locations: [[Debugging|debugging]].) To catch
+  *cross-mod* clashes before you launch, watch the mods-selector conflict badge (see
+  [Seeing conflicts before you launch](#seeing-conflicts-before-you-launch)).
+- **Patches apply to every template loaded at the target path -- and coexist with `$next-:-`
+  overrides.** A patch is not tied to the single copy that wins first-match resolution; it applies to
+  each template that loads at that path. A `$next-:-` override composes with your patch: it chains onto
+  the pack below, inherits the full component set, and your patch applies to the result. (If the
+  override and a patch touch the **same** component, ordinary last-writer-wins applies.) The case that
+  still bites is a **non-`$next` whole-file override** -- a plain copy, or a `xenonauts-:-` override: it
+  drops other mods' overrides, and if it lists fewer components than the base file, a `<selector>`
+  pointing at a missing component finds nothing and skips. The robust arrangement: overrides use
+  `$next-:-`, and value edits ship as **patches**.
 - **A removed file can't be patched.** If any mod removes the target via `manifest.json`'s `RemoveFiles`
   (or a `.removed` sidecar), there's nothing there to patch.
 - **Some files can't be patched at all:** `manifest.json`, `contentpacks.json`, `distributions.json`, and
@@ -378,10 +387,33 @@ exists to prevent.
   Introducing a **new** typed value (one carrying a `$t`) has the same requirement as authoring it
   normally: its type must be registered.
 
+### Seeing conflicts before you launch
+
+The mods selector flags overlap between the mods you have **enabled**, live, with a colour badge:
+
+- **Green** -- no overlap with another enabled mod.
+- **Amber** -- two or more mods touch the same file but **compose** (for example, each patches a
+  *different* component); the changes stack.
+- **Red** -- two or more mods edit the **same component**, override the same template **without**
+  `$next-:-`, or replace the same non-template data file; one mod's change wins and the other's is
+  dropped.
+
+Hover a mod for a summary. With **Developer Mode** on, the content-pack info panel adds a detailed,
+per-file conflict report.
+
+Two current limitations are worth knowing. It analyses **loose-file mods** -- mods packaged as an
+AssetBundle aren't inspected yet. And it doesn't yet diff whole-file overrides precisely, so two mods
+that each ship a **full-file `$next-:-` override** of the same template can show **Red** even though
+they would actually compose. Patch-against-patch overlap *is* detected precisely, so for the
+patch-first workflow this page recommends the badge is reliable; treat a Red on full-file overrides as
+"worth a look," not a definite break.
+
 ## Testing your patch
 
 1. Put the `.patch` in your mod (at the target's path with a `.patch` extension, or under `patches/`
-   if it targets several assets), enable the mod, and **turn on Developer Mode** so errors surface.
+   if it targets several assets) and enable the mod. Check the mods-selector conflict badge (see
+   [Seeing conflicts before you launch](#seeing-conflicts-before-you-launch)) for clashes with your
+   other enabled mods.
 2. Start a new game (or load a save) and confirm the change in-game.
 3. If nothing changed, open `player.log` and search for `[JsonPatch]` -- a skipped op names the path it
    couldn't resolve. The usual culprits: a wrong-cased `<selector>`, a selector matching zero/many
